@@ -8,7 +8,11 @@ import {
   ArrowLeft,
   Heart,
   Check,
+  Clock,
 } from "lucide-react";
+
+const COMING_SOON_IMAGE =
+  "https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcToJU3LpmgMrQ8KTYDC2uS7j3pPRVwB2ZzgqqyRE1lMK1iouYBICp2Z0OsF5iELGnGm_TNV774Oeq4Fe_g";
 
 export default function Cart() {
   const navigate = useNavigate();
@@ -16,38 +20,8 @@ export default function Cart() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Products cart data
     setCartItems([
-      {
-        id: 1,
-        name: "Regular Pads - Neem Care",
-        price: 299,
-        quantity: 1,
-        image: "https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcToJU3LpmgMrQ8KTYDC2uS7j3pPRVwB2ZzgqqyRE1lMK1iouYBICp2Z0OsF5iELGnGm_TNV774Oeq4Fe_g",
-        flavor: "Neem Care",
-        type: "Regular",
-        description: "100% natural herbal pads with neem extract"
-      },
-      {
-        id: 2,
-        name: "Heavy Flow Pads - Lavender Fresh",
-        price: 399,
-        quantity: 2,
-        image: "https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcToJU3LpmgMrQ8KTYDC2uS7j3pPRVwB2ZzgqqyRE1lMK1iouYBICp2Z0OsF5iELGnGm_TNV774Oeq4Fe_g",
-        flavor: "Lavender Fresh",
-        type: "Heavy Flow",
-        description: "Super absorbent with lavender freshness"
-      },
-      {
-        id: 3,
-        name: "XL Pads - Rose Soft",
-        price: 349,
-        quantity: 1,
-        image: "https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcToJU3LpmgMrQ8KTYDC2uS7j3pPRVwB2ZzgqqyRE1lMK1iouYBICp2Z0OsF5iELGnGm_TNV774Oeq4Fe_g",
-        flavor: "Rose Soft",
-        type: "XL",
-        description: "Extra large pads with rose extract"
-      },
+
     ]);
     setLoading(false);
   }, []);
@@ -57,29 +31,26 @@ export default function Cart() {
       removeItem(id);
       return;
     }
-    setCartItems(
-      cartItems.map((item) =>
+    setCartItems((prev) =>
+      prev.map((item) =>
         item.id === id ? { ...item, quantity: newQuantity } : item
       )
     );
   };
 
   const removeItem = (id) => {
-    setCartItems(cartItems.filter((item) => item.id !== id));
+    setCartItems((prev) => prev.filter((item) => item.id !== id));
   };
 
-  const subtotal = cartItems.reduce(
-    (total, item) => total + item.price * item.quantity,
-    0
-  );
-  const tax = Math.round(subtotal * 0.18);
-  const total = subtotal + tax;
+  const subtotal = 0;
+  const tax = 0;
+  const total = 0;
 
   if (loading) {
     return (
       <div className="min-h-screen bg-[#f5faf3] flex items-center justify-center">
         <div className="text-center">
-          <div className="inline-flex h-12 w-12 animate-spin rounded-full border-4 border-emerald-600 border-r-transparent"></div>
+          <div className="inline-flex h-12 w-12 animate-spin rounded-full border-4 border-emerald-600 border-r-transparent" />
           <p className="mt-4 text-emerald-800 font-semibold">Loading cart...</p>
         </div>
       </div>
@@ -90,18 +61,29 @@ export default function Cart() {
     <div className="min-h-screen bg-[#f5faf3] py-8 px-4 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">
         {/* Header */}
-        <div className="mb-8 flex items-center gap-4">
-          <button
-            onClick={() => navigate("/")}
-            className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-bold text-emerald-700 hover:bg-emerald-50 transition border border-emerald-200 shadow-sm"
-          >
-            <ArrowLeft size={18} />
-            Back to Home
-          </button>
-          <h1 className="text-3xl font-extrabold text-emerald-950">
-            Shopping Cart
-          </h1>
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <button
+              type="button"
+              onClick={() => navigate("/")}
+              className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-bold text-emerald-700 hover:bg-emerald-50 transition border border-emerald-200 shadow-sm"
+            >
+              <ArrowLeft size={18} />
+              Back to Home
+            </button>
+            <h1 className="text-3xl font-extrabold text-emerald-950">
+              Shopping Cart
+            </h1>
+          </div>
+
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300 bg-amber-50 px-3.5 py-1.5 text-xs font-bold text-amber-800">
+            <Clock size={14} />
+            Products Comming Soon
+          </span>
         </div>
+
+        {/* Top Banner: Why ordering is currently unavailable */}
+
 
         {cartItems.length === 0 ? (
           <div className="rounded-2xl border border-emerald-100 bg-white p-12 text-center shadow-sm">
@@ -113,13 +95,15 @@ export default function Cart() {
               Your cart is empty
             </h2>
             <p className="text-slate-600 mb-6">
-              Add some PadKingoo products to get started!
+              PadKingoo products are coming soon. Check back when launch goes
+              live!
             </p>
             <button
+              type="button"
               onClick={() => navigate("/products")}
               className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-6 py-3 text-sm font-bold text-white hover:from-emerald-700 hover:to-teal-700 transition shadow-md"
             >
-              Continue Shopping
+              Explore Upcoming Products
             </button>
           </div>
         ) : (
@@ -129,27 +113,37 @@ export default function Cart() {
               {cartItems.map((item) => (
                 <div
                   key={item.id}
-                  className="rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm hover:shadow-md transition"
+                  className="rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm transition"
                 >
-                  <div className="flex gap-4">
-                    {/* Product Image */}
-                    <div className="h-32 w-32 shrink-0 rounded-2xl bg-emerald-50 border border-emerald-100 overflow-hidden shadow-sm">
+                  <div className="flex flex-col sm:flex-row gap-4">
+                    {/* Blurred Product Image + Coming Soon Overlay */}
+                    <div className="relative h-32 w-full sm:w-32 shrink-0 rounded-2xl bg-emerald-50 border border-emerald-100 overflow-hidden shadow-sm">
                       <img
                         src={item.image}
                         alt={item.name}
-                        className="h-full w-full object-cover"
+                        className="h-full w-full object-cover blur-sm scale-105 opacity-75"
                       />
+                      <div className="absolute inset-0 bg-emerald-950/35 flex items-center justify-center p-2">
+                        <span className="rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-emerald-950 shadow">
+                          Coming Soon
+                        </span>
+                      </div>
                     </div>
 
                     {/* Product Details */}
                     <div className="flex-1">
-                      <h3 className="font-bold text-lg text-emerald-950">
-                        {item.name}
-                      </h3>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3 className="font-bold text-lg text-emerald-950">
+                          {item.name}
+                        </h3>
+                        <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-800">
+                          Coming Soon
+                        </span>
+                      </div>
                       <p className="text-sm text-slate-600 mt-1">
                         {item.description}
                       </p>
-                      <div className="mt-2 flex gap-2 text-xs">
+                      <div className="mt-2 flex flex-wrap gap-2 text-xs">
                         <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-3 py-1 font-semibold text-emerald-700">
                           {item.type}
                         </span>
@@ -161,6 +155,7 @@ export default function Cart() {
                       {/* Quantity Controls */}
                       <div className="mt-4 flex items-center gap-3">
                         <button
+                          type="button"
                           onClick={() =>
                             updateQuantity(item.id, item.quantity - 1)
                           }
@@ -172,6 +167,7 @@ export default function Cart() {
                           {item.quantity}
                         </span>
                         <button
+                          type="button"
                           onClick={() =>
                             updateQuantity(item.id, item.quantity + 1)
                           }
@@ -182,20 +178,21 @@ export default function Cart() {
                       </div>
                     </div>
 
-                    {/* Price & Remove */}
-                    <div className="flex flex-col items-end justify-between gap-4">
+                    {/* Price (₹0) & Remove */}
+                    <div className="flex sm:flex-col items-center sm:items-end justify-between gap-4">
                       <button
+                        type="button"
                         onClick={() => removeItem(item.id)}
                         className="flex h-10 w-10 items-center justify-center rounded-lg bg-rose-100 text-rose-700 hover:bg-rose-200 transition shadow-sm"
                       >
                         <Trash2 size={18} />
                       </button>
                       <div className="text-right">
-                        <p className="text-sm text-slate-500">
-                          ₹{item.price} × {item.quantity}
+                        <p className="text-xs text-slate-500">
+                          ₹0 × {item.quantity}
                         </p>
-                        <p className="text-xl font-extrabold text-emerald-600">
-                          ₹{item.price * item.quantity}
+                        <p className="text-xl font-extrabold text-emerald-700">
+                          ₹0
                         </p>
                       </div>
                     </div>
@@ -204,11 +201,12 @@ export default function Cart() {
               ))}
             </div>
 
-            {/* Order Summary */}
-            <div className="h-fit rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm sticky top-24">
-              <h2 className="mb-4 text-lg font-bold text-emerald-950">
+            {/* Order Status / Coming Soon Summary */}
+            <div className="h-fit rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm lg:sticky lg:top-24">
+              <h2 className="mb-2 text-lg font-bold text-emerald-950">
                 Order Summary
               </h2>
+         
 
               <div className="space-y-3 border-b border-emerald-100 pb-4">
                 <div className="flex justify-between text-sm">
@@ -218,45 +216,52 @@ export default function Cart() {
                   </span>
                 </div>
                 <div className="flex justify-between text-sm">
-                  <span className="text-slate-600">Tax (18%)</span>
+                  <span className="text-slate-600">Tax</span>
                   <span className="font-semibold text-emerald-950">₹{tax}</span>
                 </div>
                 <div className="flex justify-between text-sm">
-                  <span className="text-slate-600">Shipping</span>
-                  <span className="font-semibold text-emerald-950">FREE</span>
+                  <span className="text-slate-600">Order Status</span>
+                  <span className="font-bold text-amber-700">Coming Soon</span>
                 </div>
               </div>
 
-              <div className="mt-4 flex justify-between">
+              <div className="mt-4 flex justify-between items-baseline">
                 <span className="font-bold text-emerald-950">Total</span>
-                <span className="text-2xl font-extrabold text-emerald-600">
+                <span className="text-2xl font-extrabold text-emerald-700">
                   ₹{total}
                 </span>
               </div>
 
-              <button className="mt-6 w-full rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-6 py-3.5 font-bold text-white hover:from-emerald-700 hover:to-teal-700 transition shadow-md flex items-center justify-center gap-2">
-                <Check size={18} />
-                Proceed to Checkout
+              <button
+                type="button"
+                disabled
+                className="mt-6 w-full rounded-xl bg-slate-200 px-6 py-3.5 font-bold text-slate-500 cursor-not-allowed flex items-center justify-center gap-2"
+              >
+                <Clock size={18} />
+                Ordering Unavailable (Coming Soon)
               </button>
 
               <button
+                type="button"
                 onClick={() => navigate("/products")}
                 className="mt-3 w-full rounded-xl border-2 border-emerald-200 px-6 py-3 font-bold text-emerald-700 hover:bg-emerald-50 transition"
               >
-                Continue Shopping
+                Browse Upcoming Lineup
               </button>
 
               <div className="mt-6 space-y-2 rounded-xl bg-emerald-50 p-4 border border-emerald-100">
                 <div className="flex gap-2">
                   <Heart size={16} className="shrink-0 text-emerald-700" />
                   <p className="text-xs text-emerald-800">
-                    <strong>Free shipping</strong> on orders above ₹500
+                    <strong>Coming Soon:</strong> Herbal pads with neem,
+                    lavender &amp; rose care
                   </p>
                 </div>
                 <div className="flex gap-2">
                   <Check size={16} className="shrink-0 text-emerald-700" />
                   <p className="text-xs text-emerald-800">
-                    <strong>100% Natural</strong> herbal pads
+                    <strong>No Charges Now:</strong> All preview rates are set to
+                    ₹0 until launch
                   </p>
                 </div>
               </div>

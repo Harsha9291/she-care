@@ -16,7 +16,7 @@ const footerLinks = {
     { name: "Neem Care", link: "#flavours" },
     { name: "Lavender Fresh", link: "#flavours" },
     { name: "Rose Soft", link: "#flavours" },
-    { name: "Aloe Vera & Mint", link: "#flavours" },
+    { name: "Aloe Vera", link: "#flavours" },
      { name: "Mint", link: "#flavours" },
   ],
   "Customer Support": [
@@ -115,7 +115,7 @@ export default function Footer() {
             <a href="#home" className="inline-block">
               <img
                 src={logo}
-                alt="PadKingoo  Herbal Care"
+                alt=" Herbal Care"
                 className="h-12 w-auto max-w-[170px] object-contain rounded-md bg-white p-1"
               />
             </a>

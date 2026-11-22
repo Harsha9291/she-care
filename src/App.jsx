@@ -1,4 +1,3 @@
-
 import "./App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
@@ -16,7 +15,8 @@ import Footer from "./components/Footer";
 import ScrollProgress from "./components/ScrollProgress";
 import HerbalFlavours from "./components/HerbalFlavours";
 import BottomBenefits from "./components/BottomBenefits";
-import Learn from "./components/Learn";
+import Blogs from "./pages/Blogs";
+import BlogDetails from "./pages/BlogDetails";
 import FlavoursPage from "./components/FlavoursPage";
 import UserProfile from "./pages/UserProfile";
 import Login from "./pages/Login";
@@ -39,9 +39,9 @@ export default function App() {
 
               {/* Existing Herbal Landing Flavours */}
               {/* <HerbalFlavours /> */}
- 
+
               {/* <Survey /> */}
-<HomeProductsPreview />
+              <HomeProductsPreview />
               {/* <BottomBenefits/> */}
 
               {/* <WhyChooseUs /> */}
@@ -55,51 +55,30 @@ export default function App() {
             </>
           }
         />
-  <Route
-          path="/Survey"
-          element={<Survey />}
-        />
+
+        <Route path="/Survey" element={<Survey />} />
+
         {/* PRODUCTS PAGE */}
-        <Route
-          path="/products"
-          element={<Products />}
-        />
+        <Route path="/products" element={<Products />} />
 
         {/* SEPARATE FLAVOURS PAGE */}
-        <Route
-          path="/flavours"
-          element={<FlavoursPage />}
-        />
+        <Route path="/flavours" element={<FlavoursPage />} />
 
         {/* WHY PADKINGO PAGE */}
-        <Route
-          path="/why-padkingoo"
-          element={<WhyChooseUs />}
-        />
+        <Route path="/why-padkingoo" element={<WhyChooseUs />} />
 
-        {/* LEARN PAGE */}
-        <Route
-          path="/learn"
-          element={<Learn />}
-        />
+        {/* BLOGS LIST & DETAILS PAGES */}
+        <Route path="/blogs" element={<Blogs />} />
+        <Route path="/blogs/:slug" element={<BlogDetails />} />
 
         {/* PROFILE PAGE */}
-        <Route
-          path="/profile"
-          element={<UserProfile />}
-        />
+        <Route path="/profile" element={<UserProfile />} />
 
         {/* LOGIN PAGE */}
-        <Route
-          path="/login"
-          element={<Login />}
-        />
+        <Route path="/login" element={<Login />} />
 
         {/* CART PAGE */}
-        <Route
-          path="/cart"
-          element={<Cart />}
-        />
+        <Route path="/cart" element={<Cart />} />
       </Routes>
 
       <Footer />

@@ -9,7 +9,6 @@ import {
   Edit2,
   Save,
   X,
-  ShieldCheck,
   Sparkles,
   CheckCircle2,
   Gift,
@@ -24,7 +23,7 @@ const LEFT_VISUAL_URL =
   "https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcToJU3LpmgMrQ8KTYDC2uS7j3pPRVwB2ZzgqqyRE1lMK1iouYBICp2Z0OsF5iELGnGm_TNV774Oeq4Fe_g";
 
 export default function Login() {
-  const [step, setStep] = useState("home"); // home, login, login-otp, signup, otp, profile
+  const [step, setStep] = useState("home"); // home, login, login-otp, signup, profile
   const [loading, setLoading] = useState(false);
   const [savingProfile, setSavingProfile] = useState(false);
   const [user, setUser] = useState(null);
@@ -35,11 +34,13 @@ export default function Login() {
     otp: "",
     name: "",
     phone: "",
+    gender: "",
   });
 
   const [editData, setEditData] = useState({
     name: "",
     phone: "",
+    gender: "",
   });
 
   const [feedback, setFeedback] = useState({ type: "", text: "" });
@@ -71,6 +72,7 @@ export default function Login() {
         setEditData({
           name: data.user?.name || "",
           phone: data.user?.phone || "",
+          gender: data.user?.gender || "",
         });
         setStep("profile");
       } else {
@@ -84,32 +86,58 @@ export default function Login() {
     }
   };
 
-  const sendOtpRequest = async (email, nextStep) => {
+  const sendOtpRequest = async (email, nextStep, isLoginFlow = false) => {
     setLoading(true);
     clearFeedback();
     try {
       const response = await noTokenPostRequest({
         url: "auth/send-otp",
-        cred: { email: email.trim() },
+        cred: { 
+          email: email.trim()
+        },
       });
 
       if (response?.status === 200) {
         setFeedback({ type: "success", text: `OTP sent to ${email.trim()}` });
         setStep(nextStep);
       } else {
-        setFeedback({
-          type: "error",
-          text:
-            response?.data?.message || "Could not send OTP. Please try again.",
-        });
+        const errorMsg = response?.data?.message || "Could not send OTP. Please try again.";
+        
+        // If email already registered error in login flow, that's actually OK - user exists
+        if (
+          isLoginFlow &&
+          (errorMsg.toLowerCase().includes("already") ||
+            errorMsg.toLowerCase().includes("registered") ||
+            errorMsg.toLowerCase().includes("exist"))
+        ) {
+          setFeedback({ type: "success", text: `OTP sent to ${email.trim()}` });
+          setStep(nextStep);
+        } else {
+          setFeedback({
+            type: "error",
+            text: errorMsg,
+          });
+        }
       }
     } catch (error) {
       console.error("Send OTP error:", error);
-      setFeedback({
-        type: "error",
-        text:
-          error?.response?.data?.message || "Network error while sending OTP.",
-      });
+      const errorMsg = error?.response?.data?.message || "Network error while sending OTP.";
+      
+      // If email already registered error in login flow, that's actually OK - user exists
+      if (
+        isLoginFlow &&
+        (errorMsg.toLowerCase().includes("already") ||
+          errorMsg.toLowerCase().includes("registered") ||
+          errorMsg.toLowerCase().includes("exist"))
+      ) {
+        setFeedback({ type: "success", text: `OTP sent to ${email.trim()}` });
+        setStep(nextStep);
+      } else {
+        setFeedback({
+          type: "error",
+          text: errorMsg,
+        });
+      }
     } finally {
       setLoading(false);
     }
@@ -121,7 +149,7 @@ export default function Login() {
       setFeedback({ type: "error", text: "Please enter your email address." });
       return;
     }
-    await sendOtpRequest(formData.email, "login-otp");
+    await sendOtpRequest(formData.email, "login-otp", true);
   };
 
   const handleLoginOTP = async (e) => {
@@ -144,13 +172,28 @@ export default function Login() {
 
       if (response?.status === 200) {
         const data = response.data;
+        
+        // Agar new user hai -> show profile form to complete signup
+        if (data.isNew) {
+          setFeedback({ 
+            type: "info", 
+            text: "Complete your profile to create account" 
+          });
+          setStep("signup-profile"); // New step for profile completion
+          // DON'T clear OTP - we still need it for account creation
+          return;
+        }
+
+        // Existing user -> login successful
         Cookies.set("padkingoo_token", data.token);
         setUser(data.user);
         setEditData({
           name: data.user?.name || "",
           phone: data.user?.phone || "",
+          gender: data.user?.gender || "",
         });
         clearFeedback();
+        setFormData({ email: "", otp: "", name: "", phone: "", gender: "" });
         setStep("profile");
       } else {
         setFeedback({
@@ -160,6 +203,7 @@ export default function Login() {
       }
     } catch (error) {
       console.error("Verify login OTP error:", error);
+      
       setFeedback({
         type: "error",
         text: error?.response?.data?.message || "Error verifying OTP.",
@@ -205,6 +249,7 @@ export default function Login() {
           otp: formData.otp.trim(),
           name: formData.name.trim(),
           phone: formData.phone.trim(),
+          gender: formData.gender || null,
         },
       });
 
@@ -215,8 +260,10 @@ export default function Login() {
         setEditData({
           name: data.user?.name || "",
           phone: data.user?.phone || "",
+          gender: data.user?.gender || "",
         });
         clearFeedback();
+        setFormData({ email: "", otp: "", name: "", phone: "", gender: "" });
         setStep("profile");
       } else {
         setFeedback({
@@ -250,6 +297,7 @@ export default function Login() {
         cred: {
           name: editData.name.trim(),
           phone: editData.phone.trim(),
+          gender: editData.gender || null,
         },
       });
 
@@ -258,6 +306,7 @@ export default function Login() {
           ...user,
           name: editData.name.trim(),
           phone: editData.phone.trim(),
+          gender: editData.gender || null,
         };
         setUser(updatedUser);
         setIsEditingProfile(false);
@@ -287,7 +336,7 @@ export default function Login() {
     setIsEditingProfile(false);
     clearFeedback();
     setStep("home");
-    setFormData({ email: "", otp: "", name: "", phone: "" });
+    setFormData({ email: "", otp: "", name: "", phone: "", gender: "" });
   };
 
   const renderFeedbackBanner = () => {
@@ -396,23 +445,10 @@ export default function Login() {
                   Welcome to PadKingoo
                 </h1>
                 <p className="mt-1.5 text-sm text-slate-500">
-                  Sign in with a one-time email code or create your account in
-                  seconds.
+                  Sign in with a one-time email code.
                 </p>
 
                 <div className="mt-6 space-y-3">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      clearFeedback();
-                      setStep("signup");
-                    }}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-5 py-3.5 text-sm font-bold text-white shadow-md shadow-emerald-600/25 transition hover:from-emerald-700 hover:to-teal-700 active:scale-[0.99]"
-                  >
-                    <Sparkles size={17} />
-                    Create New Account
-                  </button>
-
                   <button
                     type="button"
                     onClick={() => {
@@ -600,6 +636,174 @@ export default function Login() {
               </div>
             )}
 
+            {/* New User Profile Completion (after OTP verification) */}
+            {step === "signup-profile" && (
+              <div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    clearFeedback();
+                    setFormData({ ...formData, name: "", phone: "" });
+                    setStep("login-otp");
+                  }}
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 transition hover:text-emerald-900"
+                >
+                  <ArrowLeft size={16} />
+                  Back to verification
+                </button>
+
+                <div className="mt-4">
+                  <h2 className="text-2xl font-extrabold text-emerald-950">
+                    Complete your profile
+                  </h2>
+                  <p className="mt-1 text-xs text-slate-500">
+                    Tell us a bit about yourself to create your account.
+                  </p>
+                </div>
+
+                {/* Show email and OTP status */}
+                <div className="mt-4 rounded-lg bg-emerald-50 p-3 border border-emerald-200">
+                  <p className="text-xs text-slate-600">
+                    <span className="font-semibold">Email:</span> {formData.email}
+                  </p>
+                  <p className="text-xs text-emerald-700 font-semibold mt-1">
+                    ✓ Email verified
+                  </p>
+                </div>
+
+                <form
+                  onSubmit={async (e) => {
+                    e.preventDefault();
+                    if (!formData.name.trim()) {
+                      setFeedback({ type: "error", text: "Please enter your name." });
+                      return;
+                    }
+                    if (!formData.phone.trim()) {
+                      setFeedback({ type: "error", text: "Please enter your phone number." });
+                      return;
+                    }
+
+                    setLoading(true);
+                    clearFeedback();
+                    try {
+                      const response = await noTokenPostRequest({
+                        url: "auth/verify-otp",
+                        cred: {
+                          email: formData.email.trim(),
+                          otp: formData.otp.trim(),
+                          name: formData.name.trim(),
+                          phone: formData.phone.trim(),
+                          gender: formData.gender || null,
+                        },
+                      });
+
+                      if (response?.status === 200) {
+                        const data = response.data;
+                        Cookies.set("padkingoo_token", data.token);
+                        setUser(data.user);
+                        setEditData({
+                          name: data.user?.name || "",
+                          phone: data.user?.phone || "",
+                          gender: data.user?.gender || "",
+                        });
+                        clearFeedback();
+                        setFormData({ email: "", otp: "", name: "", phone: "", gender: "" });
+                        setStep("profile");
+                      } else {
+                        setFeedback({
+                          type: "error",
+                          text: response?.data?.message || "Account creation failed.",
+                        });
+                      }
+                    } catch (error) {
+                      console.error("Create account error:", error);
+                      setFeedback({
+                        type: "error",
+                        text:
+                          error?.response?.data?.message ||
+                          "Error creating account.",
+                      });
+                    } finally {
+                      setLoading(false);
+                    }
+                  }}
+                  className="mt-6 space-y-4"
+                >
+                  <div>
+                    <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-600">
+                      Full Name
+                    </label>
+                    <div className="relative">
+                      <User
+                        size={17}
+                        className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-600"
+                      />
+                      <input
+                        type="text"
+                        required
+                        value={formData.name}
+                        onChange={(e) =>
+                          setFormData({ ...formData, name: e.target.value })
+                        }
+                        placeholder="Your full name"
+                        className="w-full rounded-xl border border-slate-200 bg-slate-50/70 py-3 pl-10 pr-4 text-sm font-medium text-slate-900 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-600">
+                      Phone Number
+                    </label>
+                    <div className="relative">
+                      <Phone
+                        size={17}
+                        className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-600"
+                      />
+                      <input
+                        type="tel"
+                        required
+                        value={formData.phone}
+                        onChange={(e) =>
+                          setFormData({ ...formData, phone: e.target.value })
+                        }
+                        placeholder="+91 98765 43210"
+                        className="w-full rounded-xl border border-slate-200 bg-slate-50/70 py-3 pl-10 pr-4 text-sm font-medium text-slate-900 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-600">
+                      Gender
+                    </label>
+                    <select
+                      value={formData.gender}
+                      onChange={(e) =>
+                        setFormData({ ...formData, gender: e.target.value })
+                      }
+                      className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-sm font-medium text-slate-900 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10"
+                    >
+                      <option value="">Select Gender</option>
+                      <option value="female">Female</option>
+                      <option value="male">Male</option>
+                      <option value="other">Other</option>
+                    </select>
+                  </div>
+
+                  {renderFeedbackBanner()}
+
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="w-full rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-5 py-3.5 text-sm font-bold text-white shadow-md shadow-emerald-600/20 transition hover:from-emerald-700 hover:to-teal-700 disabled:cursor-not-allowed disabled:opacity-60"
+                  >
+                    {loading ? "Creating Account..." : "Verify & Create Account"}
+                  </button>
+                </form>
+              </div>
+            )}
+
             {/* Signup Form */}
             {step === "signup" && (
               <div>
@@ -689,6 +893,24 @@ export default function Login() {
                         className="w-full rounded-xl border border-slate-200 bg-slate-50/70 py-3 pl-10 pr-4 text-sm font-medium text-slate-900 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10"
                       />
                     </div>
+                  </div>
+
+                  <div>
+                    <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-600">
+                      Gender
+                    </label>
+                    <select
+                      value={formData.gender}
+                      onChange={(e) =>
+                        setFormData({ ...formData, gender: e.target.value })
+                      }
+                      className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-sm font-medium text-slate-900 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10"
+                    >
+                      <option value="">Select Gender</option>
+                      <option value="female">Female</option>
+                      <option value="male">Male</option>
+                      <option value="other">Other</option>
+                    </select>
                   </div>
 
                   {renderFeedbackBanner()}
@@ -887,6 +1109,24 @@ export default function Login() {
                         }
                         className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm font-medium text-slate-900 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10"
                       />
+                    </div>
+
+                    <div>
+                      <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-600">
+                        Gender
+                      </label>
+                      <select
+                        value={editData.gender}
+                        onChange={(e) =>
+                          setEditData({ ...editData, gender: e.target.value })
+                        }
+                        className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm font-medium text-slate-900 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10"
+                      >
+                        <option value="">Select Gender</option>
+                        <option value="female">Female</option>
+                        <option value="male">Male</option>
+                        <option value="other">Other</option>
+                      </select>
                     </div>
 
                     <button

@@ -1,3 +1,4 @@
+
 import { motion } from "framer-motion";
 import {
   ArrowRight,
@@ -6,7 +7,6 @@ import {
   Sparkles,
   Wind,
   Recycle,
-  Heart,
 } from "lucide-react";
 
 import heroDisplay from "../assets/PadKINGO Herbal Comfort Display.png";
@@ -18,7 +18,9 @@ import roseSoft from "../assets/rose-soft.png";
 import turmericShield from "../assets/turmeric-shield.png";
 import aloeVera from "../assets/aloe-vera-soothing.png";
 import mintCool from "../assets/mint-cool.png";
+
 import HerbalFlavours from "./HerbalFlavours";
+import indiaSafetyBadge from "../assets/1st.png";
 
 const features = [
   { icon: Leaf, title: "Herbal", sub: "Care" },
@@ -80,17 +82,14 @@ export default function Hero() {
 
       <div className="pointer-events-none absolute right-[20%] top-10 h-64 w-64 rounded-full bg-white/30 blur-[80px]" />
 
-      {/* DECORATIVE LEAVES */}
-      <div className="pointer-events-none absolute right-[8%] top-0 hidden rotate-[-25deg] text-green-600/30 lg:block">
-        <Leaf size={95} fill="currentColor" />
-      </div>
-
+      {/* DECORATIVE LEAF */}
       <div className="pointer-events-none absolute left-[45%] top-5 hidden rotate-45 text-green-600/20 lg:block">
         <Leaf size={55} fill="currentColor" />
       </div>
 
       {/* MAIN HERO CONTENT */}
       <div className="relative mx-auto grid min-h-[520px] max-w-[1500px] grid-cols-1 items-center gap-5 px-5 pb-8 pt-10 sm:px-8 lg:grid-cols-[0.85fr_1.1fr_1.2fr] lg:gap-2 lg:px-8 lg:pb-0 lg:pt-0">
+
         {/* LEFT WOMAN IMAGE */}
         <motion.div
           initial={{ opacity: 0, x: -60 }}
@@ -98,10 +97,8 @@ export default function Hero() {
           transition={{ duration: 0.9 }}
           className="relative order-2 mx-auto flex h-[360px] w-full max-w-[390px] items-end justify-center lg:order-1 lg:-ml-20 lg:h-[540px] lg:w-[135%] lg:max-w-none lg:translate-x-[-25px]"
         >
-          {/* SOFT BACKGROUND GLOW */}
           <div className="absolute bottom-0 left-[5%] h-[80%] w-[90%] rounded-t-full bg-gradient-to-t from-[#B9E7A9]/50 to-[#F5FBEF]/20 blur-2xl" />
 
-          {/* WOMAN IMAGE WITH BOTTOM FADE */}
           <motion.img
             src={Women}
             alt="Woman enjoying natural comfort"
@@ -160,7 +157,7 @@ export default function Hero() {
               whileTap={{ scale: 0.96 }}
               className="flex items-center gap-2 rounded-full bg-gradient-to-r from-green-800 to-green-600 px-5 py-2.5 text-xs font-bold text-white shadow-lg shadow-green-300/50"
             >
-              <span className="text-white"> Share Your Thoughts</span>
+              <span className="text-white">Feedback</span>
               <ArrowRight color="white" size={15} />
             </motion.a>
 
@@ -204,53 +201,54 @@ export default function Hero() {
 
         {/* RIGHT PRODUCT IMAGE */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.9, x: 35 }}
-          animate={{ opacity: 1, scale: 1, x: 0 }}
-          transition={{ duration: 1 }}
-          className="relative order-3 mx-auto flex min-h-[300px] w-full max-w-[570px] items-center justify-center lg:min-h-[490px]"
-        >
-          <div className="absolute left-1/2 top-1/2 h-[250px] w-[250px] -translate-x-1/2 -translate-y-1/2 rounded-full border-[18px] border-white/30 bg-green-200/20 sm:h-[350px] sm:w-[350px] lg:h-[390px] lg:w-[390px]" />
-
-          <div className="absolute bottom-[10%] left-[10%] h-10 w-[80%] rounded-[50%] bg-green-900/15 blur-xl" />
-
-          <motion.img
-            src={heroDisplay}
-            alt="PadKingoo Herbal Sanitary Pads"
-            animate={{ y: [0, -10, 0] }}
-            transition={{
+          initial={{ opacity: 0, scale: 0.9, x: 35, y: 0 }}
+          animate={{
+            opacity: 1,
+            scale: 1,
+            x: 0,
+            y: [0, -8, 0],
+          }}
+          transition={{
+            opacity: { duration: 1 },
+            scale: { duration: 1 },
+            x: { duration: 1 },
+            y: {
               duration: 5,
               repeat: Infinity,
               ease: "easeInOut",
-            }}
-            className="relative z-10 mx-auto max-h-[440px] w-full object-contain drop-shadow-[0_25px_25px_rgba(25,90,35,0.2)]"
+            },
+          }}
+          className="relative order-3 mx-auto flex min-h-[300px] w-full max-w-[570px] items-center justify-center lg:min-h-[490px]"
+        >
+          {/* BACKGROUND CIRCLE */}
+          <div className="absolute left-1/2 top-1/2 h-[250px] w-[250px] -translate-x-1/2 -translate-y-1/2 rounded-full border-[18px] border-white/30 bg-green-200/20 sm:h-[350px] sm:w-[350px] lg:h-[390px] lg:w-[390px]" />
+
+          {/* PRODUCT SHADOW */}
+          <div className="absolute bottom-[10%] left-[10%] h-10 w-[80%] rounded-[50%] bg-green-900/15 blur-xl" />
+
+          {/* PRODUCT IMAGE */}
+          <img
+            src={heroDisplay}
+            alt="PadKingoo Herbal Sanitary Pads"
+            className="relative z-10 mx-auto mt-25 max-h-[440px] w-full object-contain drop-shadow-[0_25px_25px_rgba(25,90,35,0.2)]"
           />
 
-          {/* FLOATING HERBAL BADGE */}
-          <motion.div
-            animate={{ y: [0, -8, 0] }}
-            transition={{ duration: 4, repeat: Infinity }}
-            className="absolute right-[2%] top-[12%] z-20 hidden items-center gap-2 rounded-xl border border-white bg-white/90 px-3 py-2 shadow-lg sm:flex"
-          >
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-green-100 text-green-700">
-              <Leaf size={17} />
-            </div>
-
-            <div>
-              <p className="text-[10px] font-extrabold text-green-900">
-                Herbal Care
-              </p>
-              <p className="text-[9px] text-green-700">Nature Inspired</p>
-            </div>
-          </motion.div>
-
-          {/* FLOATING HEART */}
-          <motion.div
-            animate={{ scale: [1, 1.12, 1] }}
-            transition={{ duration: 2.5, repeat: Infinity }}
-            className="absolute bottom-[20%] right-[5%] z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white bg-white/90 text-green-700 shadow-lg"
-          >
-            <Heart size={19} />
-          </motion.div>
+          {/* MOBILE ONLY INDIA'S 1ST FLAVOURED SAFETY BADGE */}
+          <img
+            src={indiaSafetyBadge}
+            alt="India's 1st Flavoured Safety"
+            className="
+              absolute
+              right-[2%]
+              top-[10%]
+              z-30
+              w-[100px]
+              object-contain
+              drop-shadow-lg
+              sm:w-[125px]
+              lg:hidden
+            "
+          />
         </motion.div>
       </div>
 

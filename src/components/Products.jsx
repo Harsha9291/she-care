@@ -66,7 +66,7 @@ export default function Products() {
       <div className="mx-auto max-w-7xl">
         {/* HEADING */}
         <div className="mx-auto mb-12 max-w-2xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full bg-[#E7F3DF] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#347A38]">
+          <span className="inline-flex items-center gap-2 rounded-full bg-[#E7F3DF] px-4 py-2 text-xs font-bold  tracking-wider text-[#347A38]">
             <Leaf size={15} />
             PadKingoo Products
           </span>
