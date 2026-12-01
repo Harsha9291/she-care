@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900">
+  <defs>
+    <linearGradient id="box" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7B4FB5"/><stop offset="1" stop-color="#4A2A7A"/></linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <ellipse cx="360" cy="790" rx="260" ry="26" fill="#000" opacity=".1"/>
+  <!-- package -->
+  <path d="M150 170 Q 150 120 200 115 L 520 105 Q 570 105 572 155 L 590 730 Q 590 780 540 782 L 190 790 Q 140 790 140 740 Z" fill="url(#box)"/>
+  <path d="M150 170 Q 150 120 200 115 L 520 105 Q 570 105 572 155 L 575 205 L 148 215 Z" fill="#000" opacity=".12"/>
+  <path d="M150 170 L 300 160 L 280 785 L 190 790 Q 140 790 140 740 Z" fill="url(#shine)"/>
+  <!-- brand plate -->
+  <rect x="185" y="245" width="360" height="118" rx="59" fill="#fff"/>
+  <path transform="translate(215 262) rotate(-35) scale(0.62)" d="M0 0 C 18 -30 58 -34 80 -6 C 58 22 18 22 0 0 Z" fill="#5FB043"/><path transform="translate(215 262) rotate(-35) scale(0.62)" d="M4 0 L 72 -6" stroke="#ffffff" stroke-opacity=".55" stroke-width="2.4" fill="none"/><path transform="translate(232 262) rotate(-75) scale(0.5)" d="M0 0 C 18 -30 58 -34 80 -6 C 58 22 18 22 0 0 Z" fill="#2E8B3A"/><path transform="translate(232 262) rotate(-75) scale(0.5)" d="M4 0 L 72 -6" stroke="#ffffff" stroke-opacity=".55" stroke-width="2.4" fill="none"/>
+  <text x="378" y="318" text-anchor="middle" font-family="Trebuchet MS, Arial Rounded MT Bold, Arial, sans-serif" font-weight="800" font-size="58" fill="#1F6B2B">PadKingoo</text>
+  <text x="520" y="285" font-family="Arial, sans-serif" font-size="16" fill="#1F6B2B">®</text>
+  <text x="378" y="347" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="24" fill="#E39A1C">Herbal Care</text>
+  <!-- product name -->
+  <text x="365" y="468" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic" font-weight="700" font-size="76" fill="#fff">Period</text>
+  <text x="365" y="548" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic" font-weight="700" font-size="64" fill="#fff">Underwear</text>
+  <rect x="215" y="582" width="300" height="46" rx="23" fill="#ECE2FA"/>
+  <text x="365" y="613" text-anchor="middle" font-family="Trebuchet MS, Arial, sans-serif" font-weight="700" font-size="21" fill="#4A2A7A">Classic Brief</text>
+  <text x="365" y="700" text-anchor="middle" font-family="Trebuchet MS, Arial, sans-serif" font-weight="700" font-size="18" fill="#fff" fill-opacity=".85" letter-spacing="2">GENTLE · SAFE · HERBAL</text>
+  <!-- decoration -->
+  <ellipse cx="175" cy="719" rx="10" ry="17" fill="#fff" transform="rotate(0 175 735)"/><ellipse cx="175" cy="719" rx="10" ry="17" fill="#fff" transform="rotate(72 175 735)"/><ellipse cx="175" cy="719" rx="10" ry="17" fill="#fff" transform="rotate(144 175 735)"/><ellipse cx="175" cy="719" rx="10" ry="17" fill="#fff" transform="rotate(216 175 735)"/><ellipse cx="175" cy="719" rx="10" ry="17" fill="#fff" transform="rotate(288 175 735)"/><circle cx="175" cy="735" r="7" fill="#FFD45C"/><path transform="translate(120 700) rotate(-20) scale(0.8)" d="M0 0 C 18 -30 58 -34 80 -6 C 58 22 18 22 0 0 Z" fill="#4FA34B"/><path transform="translate(120 700) rotate(-20) scale(0.8)" d="M4 0 L 72 -6" stroke="#ffffff" stroke-opacity=".55" stroke-width="2.4" fill="none"/><path transform="translate(130 760) rotate(25) scale(0.7)" d="M0 0 C 18 -30 58 -34 80 -6 C 58 22 18 22 0 0 Z" fill="#2E8B3A"/><path transform="translate(130 760) rotate(25) scale(0.7)" d="M4 0 L 72 -6" stroke="#ffffff" stroke-opacity=".55" stroke-width="2.4" fill="none"/>
+  
+  <g transform="translate(585 470) scale(.95)">
+    <ellipse cx="150" cy="300" rx="170" ry="18" fill="#000" opacity=".08"/>
+    <path d="M0 0 L 300 0 L 296 70 Q 230 110 196 250 L 104 250 Q 70 110 4 70 Z" fill="#7B4FB5" stroke="#4A2A7A" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M0 0 L 300 0 L 300 30 L 0 30 Z" fill="#4A2A7A"/>
+    <path d="M110 120 Q 150 150 190 120 L 186 240 L 114 240 Z" fill="#fff" fill-opacity=".35"/>
+    <text x="150" y="22" text-anchor="middle" font-family="Trebuchet MS, Arial, sans-serif" font-weight="700" font-size="17" fill="#fff" letter-spacing="3">PADKINGOO</text>
+  </g>
+</svg>

@@ -9,6 +9,8 @@ import {
   Save,
   X,
   CheckCircle2,
+  Package,
+  ChevronRight,
 } from "lucide-react";
 import LogoImg from "../assets/PadKINGO Herbal Care Logo.png";
 import { putRequest, getRequest } from "../Helpers/index";
@@ -323,6 +325,17 @@ export default function UserProfile() {
               </div>
             </div>
           )}
+
+          {/* Orders */}
+          <button
+            type="button"
+            onClick={() => navigate("/orders")}
+            className="mt-6 flex w-full items-center gap-3 rounded-xl border border-emerald-100 bg-emerald-50/60 p-3.5 text-left transition hover:bg-emerald-100"
+          >
+            <Package size={18} className="shrink-0 text-emerald-600" />
+            <span className="flex-1 text-sm font-semibold text-emerald-900">My Orders</span>
+            <ChevronRight size={16} className="text-emerald-700" />
+          </button>
 
           {/* Logout */}
           <div className="mt-6 border-t border-slate-100 pt-5">

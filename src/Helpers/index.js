@@ -107,3 +107,26 @@ export const noTokenGetRequest = async (url) => {
     throw error
   }
 }
+
+export const patchRequest = async (props) => {
+  const token = Cookies.get('padkingoo_token')
+  try {
+    const response = await axios.patch(
+      `${import.meta.env.VITE_API_BASE_URL}${props?.url}`,
+      props?.cred,
+      {
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        withCredentials: true,
+      },
+    )
+    return response
+  } catch (error) {
+    if (error.response?.status === 401) {
+      Cookies.remove('padkingoo_token')
+    }
+    throw error
+  }
+}

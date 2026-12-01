@@ -12,36 +12,37 @@ import {
   TrendingUp,
   Package,
   BookOpen,
-  Zap,
 } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import Cookies from "js-cookie";
 
 import logo from "../assets/PadKINGO Herbal Care Logo.png";
+import { useCart } from "../context/CartContext";
+import { fetchProducts } from "../api/shop";
+import { fetchBlogs } from "../api/blogs";
+import { blogsData } from "../data/blogsData";
 
 // Search data structure ("Learn" updated to "Blogs")
 const searchData = [
-  // Products
+  // Products (individual products are added from the API / default catalogue)
   { id: 1, title: "All Products", category: "Products", href: "/products", icon: Package },
-  { id: 2, title: "Regular Pads", category: "Products", href: "/products#regular-pads", icon: Package },
-  { id: 3, title: "XL Pads", category: "Products", href: "/products#xl-pads", icon: Package },
-  { id: 4, title: "Overnight Pads", category: "Products", href: "/products#overnight-pads", icon: Package },
-  { id: 5, title: "Heavy Flow Pads", category: "Products", href: "/products#heavy-flow-pads", icon: Package },
+  { id: 2, title: "Sanitary Pads", category: "Products", href: "/products#sanitary-pads", icon: Package },
+  { id: 3, title: "Menstrual Cups", category: "Products", href: "/products#menstrual-cups", icon: Package },
+  { id: 4, title: "Panty Liners", category: "Products", href: "/products#panty-liners", icon: Package },
+  { id: 5, title: "Period Underwear", category: "Products", href: "/products#period-underwear", icon: Package },
+  { id: 17, title: "Tampons", category: "Products", href: "/products#tampons", icon: Package },
 
   // Flavours
   { id: 6, title: "Neem Care", category: "Flavours", href: "/flavours#neem-care", icon: Leaf },
   { id: 7, title: "Lavender Fresh", category: "Flavours", href: "/flavours#lavender-fresh", icon: Leaf },
   { id: 8, title: "Rose Soft", category: "Flavours", href: "/flavours#rose-soft", icon: Leaf },
-  { id: 9, title: "Turmeric Shield", category: "Flavours", href: "/flavours#turmeric-shield", icon: Leaf },
   { id: 10, title: "Aloe Vera Soothing", category: "Flavours", href: "/flavours#aloe-vera-soothing", icon: Leaf },
   { id: 11, title: "Mint Cool", category: "Flavours", href: "/flavours#mint-cool", icon: Leaf },
 
   // Pages & Blogs
   { id: 12, title: "Why PadKingoo", category: "Pages", href: "/why-padkingoo", icon: TrendingUp },
-  { id: 13, title: "Period Education", category: "Blogs", href: "/blogs/period-education", icon: BookOpen },
-  { id: 14, title: "Period Care Guide", category: "Blogs", href: "/blogs/period-care-guide", icon: BookOpen },
-  { id: 15, title: "Herbal Ingredients & Skin Health", category: "Blogs", href: "/blogs/herbal-ingredients-skin-health", icon: BookOpen },
-  { id: 16, title: "Our Story", category: "Blogs", href: "/blogs/our-story", icon: Zap },
+  { id: 13, title: "All Blogs", category: "Blogs", href: "/blogs", icon: BookOpen },
+  // individual blogs are added from the API / sample blogs in Navbar()
 ];
 
 const navItems = [
@@ -51,11 +52,11 @@ const navItems = [
     href: "/products",
     children: [
       { name: "All Products", href: "/products#all-products" },
-      { name: "Sanitary Pads", href: "/products#regular-pads" },
-      { name: "Menstrual Cups", href: "/products#xl-pads" },
-      { name: "Panty Liners", href: "/products#overnight-pads" },
-      { name: "Period Underwear", href: "/products#heavy-flow-pads" },
-      { name: "Tampons", href: "/products#heavy-flow-pads" },
+      { name: "Sanitary Pads", href: "/products#sanitary-pads" },
+      { name: "Menstrual Cups", href: "/products#menstrual-cups" },
+      { name: "Panty Liners", href: "/products#panty-liners" },
+      { name: "Period Underwear", href: "/products#period-underwear" },
+      { name: "Tampons", href: "/products#tampons" },
     ],
   },
   {
@@ -71,7 +72,12 @@ const navItems = [
       { name: "Mint Cool", href: "/flavours#mint-cool" },
     ],
   },
-  { label: "Why PadKingoo", href: "/why-padkingoo" },
+  {
+    label: "Why PadKingoo",
+    href: "/why-padkingoo",
+    // blog titles are appended in Navbar() from the API / sample blogs
+    children: [{ name: "All Blogs", href: "/blogs" }],
+  },
   // {
   //   label: "Blogs",
   //   href: "/blogs",
@@ -83,7 +89,9 @@ export default function Navbar() {
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
-  const [cartCount] = useState(0);
+  const { count: cartCount } = useCart();
+  const [products, setProducts] = useState([]);
+  const [blogs, setBlogs] = useState(blogsData);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState([]);
@@ -97,6 +105,50 @@ export default function Navbar() {
     setIsLoggedIn(!!token);
   }, [location]);
 
+  useEffect(() => {
+    fetchProducts()
+      .then((d) => setProducts(d.data || []))
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    fetchBlogs()
+      .then((r) => setBlogs(r.posts))
+      .catch(() => {});
+  }, []);
+
+  const menuItems = navItems.map((item) =>
+    item.label === "Why PadKingoo"
+      ? {
+          ...item,
+          children: [
+            ...item.children,
+            ...blogs.map((b) => ({ name: b.title, href: `/blogs/${b.slug}` })),
+          ],
+        }
+      : item
+  );
+
+  const allSearchData = [
+    ...searchData,
+    ...blogs.map((b) => ({
+      id: `b-${b.slug}`,
+      title: b.title,
+      category: "Blogs",
+      href: `/blogs/${b.slug}`,
+      icon: BookOpen,
+      keywords: [b.category, ...(b.tags || [])].join(" "),
+    })),
+    ...products.map((p) => ({
+      id: `p-${p._id}`,
+      title: p.name,
+      category: "Products",
+      href: `/products/${p.slug}`,
+      icon: Package,
+      keywords: [p.category, p.flavour, p.tag].filter(Boolean).join(" "),
+    })),
+  ];
+
   const closeMenus = () => {
     setMobileOpen(false);
     setActiveDropdown(null);
@@ -109,10 +161,12 @@ export default function Navbar() {
       return;
     }
 
-    const filtered = searchData.filter(
+    const q = query.toLowerCase();
+    const filtered = allSearchData.filter(
       (item) =>
-        item.title.toLowerCase().includes(query.toLowerCase()) ||
-        item.category.toLowerCase().includes(query.toLowerCase())
+        item.title.toLowerCase().includes(q) ||
+        item.category.toLowerCase().includes(q) ||
+        (item.keywords || "").toLowerCase().includes(q)
     );
     setSearchResults(filtered);
   };
@@ -133,6 +187,8 @@ export default function Navbar() {
   // Mark "/blogs" and "/blogs/:slug" as active for the Blogs nav item
   const isActive = (href) => {
     if (href === "/") return location.pathname === "/";
+    // Blogs live under the "Why PadKingoo" menu
+    if (href === "/why-padkingoo" && location.pathname.startsWith("/blogs")) return true;
     return location.pathname === href || location.pathname.startsWith(`${href}/`);
   };
 
@@ -155,7 +211,8 @@ export default function Navbar() {
   const iconBtn =
     "relative flex h-10 w-10 items-center justify-center rounded-full text-[#183D25] transition hover:bg-[#EAF5E7] hover:text-[#237A35]";
 
-  const CartBadge = () => (
+  const CartBadge = () =>
+    cartCount > 0 && (
     <span className="absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-green-600 px-1 text-[10px] font-bold text-white">
       {cartCount}
     </span>
@@ -175,7 +232,7 @@ export default function Navbar() {
 
         {/* DESKTOP NAV */}
         <nav className="hidden flex-1 items-center justify-center gap-1 lg:flex">
-          {navItems.map((item, index) => (
+          {menuItems.map((item, index) => (
             <div
               key={item.label}
               className="relative"
@@ -211,7 +268,7 @@ export default function Navbar() {
                     exit={{ opacity: 0, y: 8 }}
                     transition={{ duration: 0.18 }}
                     className={`absolute top-full z-[110] w-[260px] max-w-[calc(100vw-24px)] pt-2 ${
-                      index === navItems.length - 1 ? "right-0" : "left-0"
+                      index === menuItems.length - 1 ? "right-0" : "left-0"
                     }`}
                   >
                     <div className="overflow-hidden rounded-2xl border border-green-100 bg-white p-2 shadow-[0_15px_45px_rgba(24,61,37,0.16)]">
@@ -310,7 +367,7 @@ export default function Navbar() {
             className="overflow-hidden border-t border-green-100 bg-white lg:hidden"
           >
             <div className="max-h-[75vh] space-y-1 overflow-y-auto px-5 py-3">
-              {navItems.map((item) => (
+              {menuItems.map((item) => (
                 <div key={item.label}>
                   <div className="flex items-center justify-between border-b border-green-50 py-2.5">
                     <Link

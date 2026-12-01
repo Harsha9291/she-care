@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import {
     ArrowLeft,
@@ -7,12 +8,40 @@ import {
     User,
     CheckCircle2,
 } from "lucide-react";
-import { blogsData } from "../data/blogsData";
+import { fetchBlog } from "../api/blogs";
 
 export default function BlogDetails() {
     const { slug } = useParams();
+    const [post, setPost] = useState(null);
+    const [relatedPosts, setRelatedPosts] = useState([]);
+    const [loading, setLoading] = useState(true);
 
-    const post = blogsData.find((item) => item.slug === slug);
+    useEffect(() => {
+        let alive = true;
+        setLoading(true);
+        fetchBlog(slug)
+            .then((r) => {
+                if (!alive) return;
+                setPost(r.post);
+                setRelatedPosts(r.related);
+            })
+            .finally(() => alive && setLoading(false));
+        return () => {
+            alive = false;
+        };
+    }, [slug]);
+
+    useEffect(() => {
+        if (post) document.title = `${post.metaTitle || post.title} | PadKingoo`;
+    }, [post]);
+
+    if (loading) {
+        return (
+            <section className="flex min-h-[65vh] items-center justify-center bg-[#F9FCF8]">
+                <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#1F6B2B] border-r-transparent" />
+            </section>
+        );
+    }
 
     if (!post) {
         return (
@@ -35,10 +64,6 @@ export default function BlogDetails() {
             </section>
         );
     }
-
-    const relatedPosts = blogsData
-        .filter((item) => item.slug !== post.slug)
-        .slice(0, 3);
 
     return (
         <article className="min-h-screen bg-gradient-to-b from-[#F4FAF2] via-white to-[#F9FCF8] py-10 sm:py-14">
@@ -88,11 +113,19 @@ export default function BlogDetails() {
                 </div>
 
                 {/* Article Body */}
-                <div className="mt-8 space-y-5 text-base leading-relaxed text-[#29442E]">
-                    {post.content.map((paragraph, index) => (
-                        <p key={index}>{paragraph}</p>
-                    ))}
-                </div>
+                {post.contentHtml ? (
+                    // HTML comes from the admin editor and is sanitized by the backend
+                    <div
+                        className="blog-content mt-8 text-base leading-relaxed text-[#29442E]"
+                        dangerouslySetInnerHTML={{ __html: post.contentHtml }}
+                    />
+                ) : (
+                    <div className="mt-8 space-y-5 text-base leading-relaxed text-[#29442E]">
+                        {(post.content || []).map((paragraph, index) => (
+                            <p key={index}>{paragraph}</p>
+                        ))}
+                    </div>
+                )}
 
                 {/* Key Takeaways Box */}
                 {post.keyTakeaways && post.keyTakeaways.length > 0 && (
@@ -118,6 +151,7 @@ export default function BlogDetails() {
                 )}
 
                 {/* Related Blogs */}
+                {relatedPosts.length > 0 && (
                 <section className="mt-14 border-t border-green-100 pt-10">
                     <div className="flex items-center justify-between">
                         <h2 className="text-xl font-extrabold text-[#183D25] sm:text-2xl">
@@ -153,6 +187,7 @@ export default function BlogDetails() {
                         ))}
                     </div>
                 </section>
+                )}
             </div>
         </article>
     );

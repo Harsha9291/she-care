@@ -18,6 +18,7 @@ import {
 import LogoImg from "../assets/PadKINGO Herbal Care Logo.png";
 import { putRequest, noTokenPostRequest, getRequest } from "../Helpers/index";
 import Cookies from "js-cookie";
+import { useNavigate, useSearchParams } from "react-router-dom";
 
 const LEFT_VISUAL_URL =
   "https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcToJU3LpmgMrQ8KTYDC2uS7j3pPRVwB2ZzgqqyRE1lMK1iouYBICp2Z0OsF5iELGnGm_TNV774Oeq4Fe_g";
@@ -54,6 +55,16 @@ export default function Login() {
       fetchProfile();
     }
   }, []);
+
+  // After login, send the user back where they came from (e.g. /checkout)
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const redirectTo = searchParams.get("redirect");
+  useEffect(() => {
+    if (user && Cookies.get("padkingoo_token") && redirectTo?.startsWith("/") && !redirectTo.startsWith("//")) {
+      navigate(redirectTo, { replace: true });
+    }
+  }, [user, redirectTo, navigate]);
 
   const getInitials = (name = "") => {
     const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -185,7 +196,7 @@ export default function Login() {
         }
 
         // Existing user -> login successful
-        Cookies.set("padkingoo_token", data.token);
+        Cookies.set("padkingoo_token", data.token, { expires: 30 });
         setUser(data.user);
         setEditData({
           name: data.user?.name || "",
@@ -255,7 +266,7 @@ export default function Login() {
 
       if (response?.status === 200) {
         const data = response.data;
-        Cookies.set("padkingoo_token", data.token);
+        Cookies.set("padkingoo_token", data.token, { expires: 30 });
         setUser(data.user);
         setEditData({
           name: data.user?.name || "",
@@ -699,7 +710,7 @@ export default function Login() {
 
                       if (response?.status === 200) {
                         const data = response.data;
-                        Cookies.set("padkingoo_token", data.token);
+                        Cookies.set("padkingoo_token", data.token, { expires: 30 });
                         setUser(data.user);
                         setEditData({
                           name: data.user?.name || "",

@@ -1,23 +1,34 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Search, Calendar, Clock, ArrowRight, Leaf, X } from "lucide-react";
 import { blogsData } from "../data/blogsData";
-
-const categories = [
-  "All",
-  "Period Education",
-  "Period Care Guide",
-  "Herbal Ingredients",
-  "Our Story",
-];
+import { fetchBlogs } from "../api/blogs";
 
 export default function Blogs() {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [searchTerm, setSearchTerm] = useState("");
+  // Start with the samples so the page never flashes empty; swap in API data when it arrives
+  const [posts, setPosts] = useState(blogsData);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let alive = true;
+    fetchBlogs()
+      .then((r) => alive && setPosts(r.posts))
+      .finally(() => alive && setLoading(false));
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const categories = useMemo(
+    () => ["All", ...new Set(posts.map((p) => p.category).filter(Boolean))],
+    [posts]
+  );
 
   const filteredBlogs = useMemo(() => {
-    return blogsData.filter((post) => {
+    return posts.filter((post) => {
       const matchesCategory =
         selectedCategory === "All" || post.category === selectedCategory;
       const q = searchTerm.trim().toLowerCase();
@@ -28,7 +39,7 @@ export default function Blogs() {
         post.category.toLowerCase().includes(q);
       return matchesCategory && matchesSearch;
     });
-  }, [selectedCategory, searchTerm]);
+  }, [posts, selectedCategory, searchTerm]);
 
   return (
     <section className="min-h-screen bg-gradient-to-b from-[#F4FAF2] via-white to-[#F9FCF8] py-12 sm:py-16">
@@ -98,7 +109,13 @@ export default function Blogs() {
         </div>
 
         {/* Blog Grid */}
-        {filteredBlogs.length > 0 ? (
+        {loading ? (
+          <div className="mt-10 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+            {[0, 1, 2].map((i) => (
+              <div key={i} className="h-[400px] animate-pulse rounded-2xl bg-green-50" />
+            ))}
+          </div>
+        ) : filteredBlogs.length > 0 ? (
           <div className="mt-10 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
             {filteredBlogs.map((post, idx) => (
               <motion.article

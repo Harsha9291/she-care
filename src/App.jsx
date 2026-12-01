@@ -22,6 +22,15 @@ import UserProfile from "./pages/UserProfile";
 import Login from "./pages/Login";
 import Cart from "./pages/Cart";
 import HomeProductsPreview from "./components/homePreviewProducts";
+import BlogHighlights from "./components/BlogHighlights";
+import Contact from "./pages/Contact";
+import Faqs from "./pages/Faqs";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import Terms from "./pages/Terms";
+import ProductDetails from "./pages/ProductDetails";
+import Checkout from "./pages/Checkout";
+import MyOrders from "./pages/MyOrders";
+import OrderDetails from "./pages/OrderDetails";
 
 export default function App() {
   return (
@@ -60,12 +69,16 @@ export default function App() {
 
         {/* PRODUCTS PAGE */}
         <Route path="/products" element={<Products />} />
+        <Route path="/products/:slug" element={<ProductDetails />} />
 
         {/* SEPARATE FLAVOURS PAGE */}
         <Route path="/flavours" element={<FlavoursPage />} />
 
         {/* WHY PADKINGO PAGE */}
-        <Route path="/why-padkingoo" element={<WhyChooseUs />} />
+        <Route
+          path="/why-padkingoo"
+          element={<BlogHighlights />}
+        />
 
         {/* BLOGS LIST & DETAILS PAGES */}
         <Route path="/blogs" element={<Blogs />} />
@@ -79,6 +92,17 @@ export default function App() {
 
         {/* CART PAGE */}
         <Route path="/cart" element={<Cart />} />
+        <Route path="/checkout" element={<Checkout />} />
+
+        {/* CUSTOMER SUPPORT */}
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/faq" element={<Faqs />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+        <Route path="/terms" element={<Terms />} />
+
+        {/* ORDERS */}
+        <Route path="/orders" element={<MyOrders />} />
+        <Route path="/orders/:id" element={<OrderDetails />} />
       </Routes>
 
       <Footer />

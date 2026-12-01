@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900">
+  <defs>
+    <linearGradient id="box" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6578F"/><stop offset="1" stop-color="#A8235B"/></linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <ellipse cx="360" cy="790" rx="260" ry="26" fill="#000" opacity=".1"/>
+  <!-- package -->
+  <path d="M150 170 Q 150 120 200 115 L 520 105 Q 570 105 572 155 L 590 730 Q 590 780 540 782 L 190 790 Q 140 790 140 740 Z" fill="url(#box)"/>
+  <path d="M150 170 Q 150 120 200 115 L 520 105 Q 570 105 572 155 L 575 205 L 148 215 Z" fill="#000" opacity=".12"/>
+  <path d="M150 170 L 300 160 L 280 785 L 190 790 Q 140 790 140 740 Z" fill="url(#shine)"/>
+  <!-- brand plate -->
+  <rect x="185" y="245" width="360" height="118" rx="59" fill="#fff"/>
+  <path transform="translate(215 262) rotate(-35) scale(0.62)" d="M0 0 C 18 -30 58 -34 80 -6 C 58 22 18 22 0 0 Z" fill="#5FB043"/><path transform="translate(215 262) rotate(-35) scale(0.62)" d="M4 0 L 72 -6" stroke="#ffffff" stroke-opacity=".55" stroke-width="2.4" fill="none"/><path transform="translate(232 262) rotate(-75) scale(0.5)" d="M0 0 C 18 -30 58 -34 80 -6 C 58 22 18 22 0 0 Z" fill="#2E8B3A"/><path transform="translate(232 262) rotate(-75) scale(0.5)" d="M4 0 L 72 -6" stroke="#ffffff" stroke-opacity=".55" stroke-width="2.4" fill="none"/>
+  <text x="378" y="318" text-anchor="middle" font-family="Trebuchet MS, Arial Rounded MT Bold, Arial, sans-serif" font-weight="800" font-size="58" fill="#1F6B2B">PadKingoo</text>
+  <text x="520" y="285" font-family="Arial, sans-serif" font-size="16" fill="#1F6B2B">®</text>
+  <text x="378" y="347" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="24" fill="#E39A1C">Herbal Care</text>
+  <!-- product name -->
+  <text x="365" y="468" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic" font-weight="700" font-size="76" fill="#fff">Menstrual</text>
+  <text x="365" y="548" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic" font-weight="700" font-size="76" fill="#fff">Cup</text>
+  <rect x="215" y="582" width="300" height="46" rx="23" fill="#FFE4EE"/>
+  <text x="365" y="613" text-anchor="middle" font-family="Trebuchet MS, Arial, sans-serif" font-weight="700" font-size="21" fill="#A8235B">Size S · Reusable</text>
+  <text x="365" y="700" text-anchor="middle" font-family="Trebuchet MS, Arial, sans-serif" font-weight="700" font-size="18" fill="#fff" fill-opacity=".85" letter-spacing="2">GENTLE · SAFE · HERBAL</text>
+  <!-- decoration -->
+  <ellipse cx="175" cy="719" rx="10" ry="17" fill="#fff" transform="rotate(0 175 735)"/><ellipse cx="175" cy="719" rx="10" ry="17" fill="#fff" transform="rotate(72 175 735)"/><ellipse cx="175" cy="719" rx="10" ry="17" fill="#fff" transform="rotate(144 175 735)"/><ellipse cx="175" cy="719" rx="10" ry="17" fill="#fff" transform="rotate(216 175 735)"/><ellipse cx="175" cy="719" rx="10" ry="17" fill="#fff" transform="rotate(288 175 735)"/><circle cx="175" cy="735" r="7" fill="#FFD45C"/><path transform="translate(120 700) rotate(-20) scale(0.8)" d="M0 0 C 18 -30 58 -34 80 -6 C 58 22 18 22 0 0 Z" fill="#4FA34B"/><path transform="translate(120 700) rotate(-20) scale(0.8)" d="M4 0 L 72 -6" stroke="#ffffff" stroke-opacity=".55" stroke-width="2.4" fill="none"/><path transform="translate(130 760) rotate(25) scale(0.7)" d="M0 0 C 18 -30 58 -34 80 -6 C 58 22 18 22 0 0 Z" fill="#2E8B3A"/><path transform="translate(130 760) rotate(25) scale(0.7)" d="M4 0 L 72 -6" stroke="#ffffff" stroke-opacity=".55" stroke-width="2.4" fill="none"/>
+  
+  <g transform="translate(625 440) scale(.95)">
+    <ellipse cx="110" cy="330" rx="120" ry="18" fill="#000" opacity=".08"/>
+    <path d="M10 20 Q 110 0 210 20 Q 205 170 140 230 Q 125 244 118 262 L 116 300 Q 110 312 104 300 L 102 262 Q 95 244 80 230 Q 15 170 10 20 Z" fill="#E6578F" fill-opacity=".78" stroke="#A8235B" stroke-width="5"/>
+    <ellipse cx="110" cy="20" rx="100" ry="16" fill="#fff" fill-opacity=".55" stroke="#A8235B" stroke-width="5"/>
+    <path d="M45 60 Q 55 160 100 205" stroke="#fff" stroke-opacity=".7" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <circle cx="70" cy="44" r="4" fill="#A8235B"/><circle cx="90" cy="46" r="4" fill="#A8235B"/><circle cx="130" cy="46" r="4" fill="#A8235B"/><circle cx="150" cy="44" r="4" fill="#A8235B"/>
+  </g>
+</svg>

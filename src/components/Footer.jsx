@@ -1,4 +1,6 @@
-import { Mail, Phone, Heart, Download } from "lucide-react";
+import { Mail, MessageCircle, Heart } from "lucide-react";
+import { Link } from "react-router-dom";
+import { SUPPORT_EMAIL } from "../data/site";
 import { FaInstagram, FaFacebookF, FaYoutube } from "react-icons/fa";
 import QRCode from "qrcode";
 import { useState } from "react";
@@ -6,24 +8,23 @@ import logo from "../assets/PadKINGO Herbal Care Logo.png";
 
 const footerLinks = {
   "Quick Links": [
-    { name: "Home", link: "#home" },
-    { name: "Our Products", link: "#products" },
-    { name: "Our Flavours", link: "#flavours" },
-    { name: "Why PadKingoo", link: "#benefits" },
-    // { name: "Customer Survey", link: "#survey" },
+    { name: "Home", link: "/" },
+    { name: "Our Products", link: "/products" },
+    { name: "Our Flavours", link: "/flavours" },
+    { name: "Why PadKingoo", link: "/why-padkingoo" },
   ],
   "Our Products": [
-    { name: "Neem Care", link: "#flavours" },
-    { name: "Lavender Fresh", link: "#flavours" },
-    { name: "Rose Soft", link: "#flavours" },
-    { name: "Aloe Vera", link: "#flavours" },
-     { name: "Mint", link: "#flavours" },
+    { name: "Neem Care", link: "/flavours#neem-care" },
+    { name: "Lavender Fresh", link: "/flavours#lavender-fresh" },
+    { name: "Rose Soft", link: "/flavours#rose-soft" },
+    { name: "Aloe Vera", link: "/flavours#aloe-vera-soothing" },
+    { name: "Mint", link: "/flavours#mint-cool" },
   ],
   "Customer Support": [
-    { name: "Contact Us", link: "#contact" },
-    { name: "FAQs", link: "#faq" },
-    { name: "Privacy Policy", link: "#privacy" },
-    { name: "Terms & Conditions", link: "#terms" },
+    { name: "Contact Us", link: "/contact" },
+    { name: "FAQs", link: "/faq" },
+    { name: "Privacy Policy", link: "/privacy-policy" },
+    { name: "Terms & Conditions", link: "/terms" },
   ],
 };
 
@@ -112,13 +113,13 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           {/* Brand */}
           <div>
-            <a href="#home" className="inline-block">
+            <Link to="/" className="inline-block">
               <img
                 src={logo}
                 alt=" Herbal Care"
                 className="h-12 w-auto max-w-[170px] object-contain rounded-md bg-white p-1"
               />
-            </a>
+            </Link>
 
             <p className="mt-3 max-w-[280px] text-sm leading-6 text-green-100/70">
               Nature-inspired care and comfort for every period. Discover
@@ -149,12 +150,12 @@ export default function Footer() {
               <ul className="space-y-2">
                 {links.map((item) => (
                   <li key={item.name}>
-                    <a
-                      href={item.link}
+                    <Link
+                      to={item.link}
                       className="text-sm text-green-100/65 transition hover:text-[#C4F18E]"
                     >
                       {item.name}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -166,20 +167,20 @@ export default function Footer() {
         <div className="mt-7 flex flex-col gap-3 border-t border-white/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <a
-              href="mailto:hello@PadKingoo.com"
+              href={`mailto:${SUPPORT_EMAIL}`}
               className="flex items-center gap-2 text-xs text-green-100/70 hover:text-white"
             >
               <Mail size={14} />
-              hello@PadKingoo .com
+              {SUPPORT_EMAIL}
             </a>
 
-            <a
-              href="tel:+910000000000"
+            <Link
+              to="/contact"
               className="flex items-center gap-2 text-xs text-green-100/70 hover:text-white"
             >
-              <Phone size={14} />
+              <MessageCircle size={14} />
               Contact Support
-            </a>
+            </Link>
 
             {/* <button
               onClick={handleDownloadQR}
