@@ -1,36 +1,48 @@
 import "./App.css";
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
+// Loaded immediately (on every page / the home page)
 import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import Marquee from "./components/Marquee";
-import WhyChooseUs from "./components/WhyChooseUs";
-import Stats from "./components/Stats";
-import PeriodTracker from "./components/PeriodTracker";
-import Survey from "./components/Survey";
-import Testimonials from "./components/Testimonials";
-import Products from "./components/Products";
-import FAQ from "./components/FAQ";
 import Footer from "./components/Footer";
 import ScrollProgress from "./components/ScrollProgress";
-import HerbalFlavours from "./components/HerbalFlavours";
-import BottomBenefits from "./components/BottomBenefits";
-import Blogs from "./pages/Blogs";
-import BlogDetails from "./pages/BlogDetails";
-import FlavoursPage from "./components/FlavoursPage";
-import UserProfile from "./pages/UserProfile";
-import Login from "./pages/Login";
-import Cart from "./pages/Cart";
+import Hero from "./components/Hero";
 import HomeProductsPreview from "./components/homePreviewProducts";
-import BlogHighlights from "./components/BlogHighlights";
-import Contact from "./pages/Contact";
-import Faqs from "./pages/Faqs";
-import PrivacyPolicy from "./pages/PrivacyPolicy";
-import Terms from "./pages/Terms";
-import ProductDetails from "./pages/ProductDetails";
-import Checkout from "./pages/Checkout";
-import MyOrders from "./pages/MyOrders";
-import OrderDetails from "./pages/OrderDetails";
+import Seo, { organizationLd, websiteLd } from "./components/Seo";
+
+// Every other page is split into its own file and downloaded only when visited
+const Survey = lazy(() => import("./components/Survey"));
+const Products = lazy(() => import("./components/Products"));
+const ProductDetails = lazy(() => import("./pages/ProductDetails"));
+const FlavoursPage = lazy(() => import("./components/FlavoursPage"));
+const BlogHighlights = lazy(() => import("./components/BlogHighlights"));
+const Blogs = lazy(() => import("./pages/Blogs"));
+const BlogDetails = lazy(() => import("./pages/BlogDetails"));
+const UserProfile = lazy(() => import("./pages/UserProfile"));
+const Login = lazy(() => import("./pages/Login"));
+const Cart = lazy(() => import("./pages/Cart"));
+const Checkout = lazy(() => import("./pages/Checkout"));
+const Contact = lazy(() => import("./pages/Contact"));
+const Faqs = lazy(() => import("./pages/Faqs"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const Terms = lazy(() => import("./pages/Terms"));
+const MyOrders = lazy(() => import("./pages/MyOrders"));
+const OrderDetails = lazy(() => import("./pages/OrderDetails"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+
+const PageLoader = () => (
+  <div className="flex min-h-[60vh] items-center justify-center bg-[#F7FAF3]">
+    <div className="h-10 w-10 animate-spin rounded-full border-4 border-emerald-600 border-r-transparent" />
+  </div>
+);
+
+// Static page + its SEO tags
+const Page = ({ seo, children }) => (
+  <>
+    <Seo {...seo} />
+    {children}
+  </>
+);
 
 export default function App() {
   return (
@@ -38,72 +50,157 @@ export default function App() {
       <ScrollProgress />
       <Navbar />
 
-      <Routes>
-        {/* HOME PAGE */}
-        <Route
-          path="/"
-          element={
-            <>
-              <Hero />
+      <main>
+        <Suspense fallback={<PageLoader />}>
+          <Routes>
+            {/* HOME PAGE */}
+            <Route
+              path="/"
+              element={
+                <Page seo={{ jsonLd: [organizationLd(), websiteLd()] }}>
+                  <Hero />
+                  <HomeProductsPreview />
+                </Page>
+              }
+            />
 
-              {/* Existing Herbal Landing Flavours */}
-              {/* <HerbalFlavours /> */}
+            <Route
+              path="/Survey"
+              element={
+                <Page
+                  seo={{
+                    title: "Share Your Feedback",
+                    description:
+                      "Take the PadKingoo period care survey and help us build better, more comfortable herbal sanitary pads and period products.",
+                  }}
+                >
+                  <Survey />
+                </Page>
+              }
+            />
 
-              {/* <Survey /> */}
-              <HomeProductsPreview />
-              {/* <BottomBenefits/> */}
+            {/* PRODUCTS */}
+            <Route
+              path="/products"
+              element={
+                <Page
+                  seo={{
+                    title: "Herbal Sanitary Pads, Menstrual Cups & Period Care Products",
+                    description:
+                      "Explore PadKingoo's herbal-inspired range: regular, XL, overnight and heavy-flow sanitary pads, menstrual cups, panty liners, period underwear and tampons.",
+                  }}
+                >
+                  <Products />
+                </Page>
+              }
+            />
+            <Route path="/products/:slug" element={<ProductDetails />} />
 
-              {/* <WhyChooseUs /> */}
-              {/* <Stats /> */}
-              {/* <PeriodTracker /> */}
+            <Route
+              path="/flavours"
+              element={
+                <Page
+                  seo={{
+                    title: "Herbal Flavours – Neem, Aloe Vera, Lavender, Rose & Mint",
+                    description:
+                      "Discover PadKingoo flavours: Neem Care, Aloe Vera Soothing, Lavender Fresh, Rose Soft and Mint Cool — herbal-inspired freshness for your period days.",
+                  }}
+                >
+                  <FlavoursPage />
+                </Page>
+              }
+            />
 
-              {/* <Testimonials /> */}
-              {/* <Products /> */}
+            <Route
+              path="/why-padkingoo"
+              element={
+                <Page
+                  seo={{
+                    title: "Why PadKingoo – Period Care Guides & Herbal Care Insights",
+                    description:
+                      "Honest, practical guides on periods, comfort and herbal care from PadKingoo — pad changing, cramps relief, menstrual cups, nutrition and more.",
+                  }}
+                >
+                  <BlogHighlights />
+                </Page>
+              }
+            />
 
-              {/* <FAQ /> */}
-            </>
-          }
-        />
+            {/* BLOGS */}
+            <Route
+              path="/blogs"
+              element={
+                <Page
+                  seo={{
+                    title: "Period Care Blog – Guides, Tips & Herbal Care",
+                    description:
+                      "Read PadKingoo's period care blog: how often to change pads, natural cramp relief, menstrual cups for beginners, what to eat on your period and more.",
+                  }}
+                >
+                  <Blogs />
+                </Page>
+              }
+            />
+            <Route path="/blogs/:slug" element={<BlogDetails />} />
 
-        <Route path="/Survey" element={<Survey />} />
+            {/* CUSTOMER SUPPORT */}
+            <Route
+              path="/contact"
+              element={
+                <Page
+                  seo={{
+                    title: "Contact Us",
+                    description:
+                      "Contact PadKingoo customer support for questions about products, orders, feedback or partnerships. We're happy to help.",
+                  }}
+                >
+                  <Contact />
+                </Page>
+              }
+            />
+            <Route path="/faq" element={<Faqs />} />
+            <Route
+              path="/privacy-policy"
+              element={
+                <Page
+                  seo={{
+                    title: "Privacy Policy",
+                    description:
+                      "How PadKingoo collects, uses and protects your personal information, and the choices and rights you have.",
+                  }}
+                >
+                  <PrivacyPolicy />
+                </Page>
+              }
+            />
+            <Route
+              path="/terms"
+              element={
+                <Page
+                  seo={{
+                    title: "Terms & Conditions",
+                    description:
+                      "The terms for using the PadKingoo website and ordering from us — orders, cash on delivery, cancellations, delivery and returns.",
+                  }}
+                >
+                  <Terms />
+                </Page>
+              }
+            />
 
-        {/* PRODUCTS PAGE */}
-        <Route path="/products" element={<Products />} />
-        <Route path="/products/:slug" element={<ProductDetails />} />
+            {/* ACCOUNT & CHECKOUT — private pages, kept out of search results */}
+            <Route path="/profile" element={<Page seo={{ title: "My Profile", noindex: true }}><UserProfile /></Page>} />
+            <Route path="/login" element={<Page seo={{ title: "Login", noindex: true }}><Login /></Page>} />
+            <Route path="/cart" element={<Page seo={{ title: "Cart", noindex: true }}><Cart /></Page>} />
+            <Route path="/checkout" element={<Page seo={{ title: "Checkout", noindex: true }}><Checkout /></Page>} />
+            <Route path="/orders" element={<Page seo={{ title: "My Orders", noindex: true }}><MyOrders /></Page>} />
+            <Route path="/orders/:id" element={<Page seo={{ title: "Order Details", noindex: true }}><OrderDetails /></Page>} />
 
-        {/* SEPARATE FLAVOURS PAGE */}
-        <Route path="/flavours" element={<FlavoursPage />} />
-
-        {/* WHY PADKINGO PAGE */}
-        <Route
-          path="/why-padkingoo"
-          element={<BlogHighlights />}
-        />
-
-        {/* BLOGS LIST & DETAILS PAGES */}
-        <Route path="/blogs" element={<Blogs />} />
-        <Route path="/blogs/:slug" element={<BlogDetails />} />
-
-        {/* PROFILE PAGE */}
-        <Route path="/profile" element={<UserProfile />} />
-
-        {/* LOGIN PAGE */}
-        <Route path="/login" element={<Login />} />
-
-        {/* CART PAGE */}
-        <Route path="/cart" element={<Cart />} />
-        <Route path="/checkout" element={<Checkout />} />
-
-        {/* CUSTOMER SUPPORT */}
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/faq" element={<Faqs />} />
-        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-        <Route path="/terms" element={<Terms />} />
-
-        {/* ORDERS */}
-        <Route path="/orders" element={<MyOrders />} />
-        <Route path="/orders/:id" element={<OrderDetails />} />
-      </Routes>
+            {/* 404 */}
+            <Route path="*" element={<Page seo={{ title: "Page Not Found", noindex: true }}><NotFound /></Page>} />
+          </Routes>
+        </Suspense>
+      </main>
 
       <Footer />
     </BrowserRouter>

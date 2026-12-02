@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { HelpCircle, Mail, Minus, Plus, Search, X } from "lucide-react";
+import Seo from "../components/Seo";
 
 const FAQS = [
   {
@@ -179,14 +180,23 @@ const textOf = (node) => {
   return textOf(node.props?.children);
 };
 
+// FAQPage structured data (lets Google show questions in search results)
+const FAQ_LD = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQS.flatMap((g) =>
+    g.items.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: textOf(item.a).replace(/\s+/g, " ").trim() },
+    }))
+  ),
+};
+
 export default function Faqs() {
   const [category, setCategory] = useState("All");
   const [search, setSearch] = useState("");
   const [open, setOpen] = useState("Products & Launch-0");
-
-  useEffect(() => {
-    document.title = "FAQs | PadKingoo";
-  }, []);
 
   const groups = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -202,6 +212,7 @@ export default function Faqs() {
 
   return (
     <section className="min-h-screen bg-gradient-to-b from-[#F4FAF2] via-white to-[#F9FCF8] py-12 sm:py-16">
+      <Seo title="FAQs – Products, Orders, Delivery & Period Care" description="Answers to common questions about PadKingoo herbal period care products, ordering, cash on delivery, cancellations, your account and period care." jsonLd={FAQ_LD} />
       <div className="mx-auto max-w-[900px] px-4 sm:px-6">
         <header className="text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-green-200 bg-green-50 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-green-800">

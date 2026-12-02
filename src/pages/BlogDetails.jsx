@@ -9,6 +9,7 @@ import {
     CheckCircle2,
 } from "lucide-react";
 import { fetchBlog } from "../api/blogs";
+import Seo, { absoluteUrl, breadcrumbLd } from "../components/Seo";
 
 export default function BlogDetails() {
     const { slug } = useParams();
@@ -31,10 +32,6 @@ export default function BlogDetails() {
         };
     }, [slug]);
 
-    useEffect(() => {
-        if (post) document.title = `${post.metaTitle || post.title} | PadKingoo`;
-    }, [post]);
-
     if (loading) {
         return (
             <section className="flex min-h-[65vh] items-center justify-center bg-[#F9FCF8]">
@@ -46,6 +43,7 @@ export default function BlogDetails() {
     if (!post) {
         return (
             <section className="min-h-[65vh] bg-[#F9FCF8] py-16">
+                <Seo title="Blog post not found" noindex />
                 <div className="mx-auto max-w-xl px-4 text-center">
                     <h1 className="text-2xl font-extrabold text-[#183D25] sm:text-3xl">
                         Blog Post Not Found
@@ -67,6 +65,38 @@ export default function BlogDetails() {
 
     return (
         <article className="min-h-screen bg-gradient-to-b from-[#F4FAF2] via-white to-[#F9FCF8] py-10 sm:py-14">
+            <Seo
+                title={post.metaTitle || post.title}
+                description={post.metaDescription || post.excerpt}
+                image={post.image}
+                type="article"
+                jsonLd={[
+                    {
+                        "@context": "https://schema.org",
+                        "@type": "BlogPosting",
+                        headline: post.title,
+                        description: post.metaDescription || post.excerpt,
+                        image: [absoluteUrl(post.image)],
+                        ...(!Number.isNaN(new Date(post.date).getTime()) && {
+                            datePublished: new Date(post.date).toISOString(),
+                        }),
+                        author: { "@type": "Organization", name: post.author || "PadKingoo" },
+                        publisher: {
+                            "@type": "Organization",
+                            name: "PadKingoo",
+                            logo: { "@type": "ImageObject", url: absoluteUrl("/logo-512.png") },
+                        },
+                        mainEntityOfPage: absoluteUrl(`/blogs/${post.slug}`),
+                        articleSection: post.category,
+                        ...(post.tags?.length ? { keywords: post.tags.join(", ") } : {}),
+                    },
+                    breadcrumbLd([
+                        { name: "Home", path: "/" },
+                        { name: "Blogs", path: "/blogs" },
+                        { name: post.title, path: `/blogs/${post.slug}` },
+                    ]),
+                ]}
+            />
             <div className="mx-auto max-w-[960px] px-4 sm:px-6">
                 {/* Back Link */}
                 <Link
@@ -108,6 +138,8 @@ export default function BlogDetails() {
                     <img
                         src={post.image}
                         alt={post.title}
+                        fetchPriority="high"
+                        decoding="async"
                         className="max-h-[460px] w-full object-cover"
                     />
                 </div>

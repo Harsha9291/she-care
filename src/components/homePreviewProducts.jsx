@@ -2,11 +2,11 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Leaf, Sparkles, Check } from "lucide-react";
 
-import neem from "../assets/neem-care.png";
-import lavender from "../assets/lavender-fresh.png";
-import rose from "../assets/rose-soft.png";
-import aloe from "../assets/aloe-vera-soothing.png";
-import mint from "../assets/mint-cool.png";
+import neem from "../assets/neem-care.webp";
+import lavender from "../assets/lavender-fresh.webp";
+import rose from "../assets/rose-soft.webp";
+import aloe from "../assets/aloe-vera-soothing.webp";
+import mint from "../assets/mint-cool.webp";
 
 const flavours = [
   {

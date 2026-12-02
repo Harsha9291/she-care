@@ -5,6 +5,7 @@ import { ArrowLeft, Check, Clock, Minus, Plus, ShieldCheck, ShoppingCart, Truck 
 import { useCart } from "../context/CartContext";
 import { discountPct, errMsg, fetchProduct, formatINR, imgUrl } from "../api/shop";
 import { ProductCard } from "../components/Products";
+import Seo, { absoluteUrl, breadcrumbLd } from "../components/Seo";
 
 export default function ProductDetails() {
   const { slug } = useParams();
@@ -49,6 +50,7 @@ export default function ProductDetails() {
   if (error || !product) {
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 bg-[#F7FAF3] p-6 text-center">
+        <Seo title="Product not found" noindex />
         <p className="text-lg font-bold text-[#173D25]">{error || "Product not found"}</p>
         <Link to="/products" className="rounded-full bg-[#173D25] px-5 py-2.5 text-sm font-bold text-white">
           Back to products
@@ -73,8 +75,45 @@ export default function ProductDetails() {
     }
   };
 
+  const productLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description: product.description,
+    image: images.filter(Boolean).map((src) => absoluteUrl(imgUrl(src))),
+    brand: { "@type": "Brand", name: "PadKingoo" },
+    category: product.category,
+    ...(product.sku ? { sku: product.sku } : {}),
+    // Only list a price for products that can actually be bought
+    ...(!comingSoon && {
+      offers: {
+        "@type": "Offer",
+        priceCurrency: "INR",
+        price: product.price,
+        availability: outOfStock ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
+        url: absoluteUrl(`/products/${product.slug}`),
+      },
+    }),
+  };
+
   return (
     <div className="bg-[#F7FAF3] px-5 py-10 sm:px-8 lg:px-12">
+      <Seo
+        title={`${product.name}${comingSoon ? " – Coming Soon" : ""}`}
+        description={`${product.description} ${product.packSize ? `${product.packSize}.` : ""} ${
+          comingSoon ? "Launching soon from PadKingoo." : "Cash on delivery available."
+        }`}
+        image={imgUrl(images[0])}
+        type="product"
+        jsonLd={[
+          productLd,
+          breadcrumbLd([
+            { name: "Home", path: "/" },
+            { name: "Products", path: "/products" },
+            { name: product.name, path: `/products/${product.slug}` },
+          ]),
+        ]}
+      />
       <div className="mx-auto max-w-6xl">
         <Link
           to="/products"
@@ -90,6 +129,8 @@ export default function ProductDetails() {
               <img
                 src={imgUrl(images[activeImg])}
                 alt={product.name}
+                fetchPriority="high"
+                decoding="async"
                 className={`h-full w-full object-contain ${comingSoon ? "blur-[3px]" : ""}`}
               />
               {comingSoon && (

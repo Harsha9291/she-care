@@ -2,10 +2,10 @@
  * Default PadKingoo catalogue — shown when the API is unreachable or has no products.
  * Generated from she-care-backend/data/defaultProducts.js (keep the two in sync).
  */
-import regularPadsImg from "../assets/regular-pads.png";
-import xlPadsImg from "../assets/xl-pads.png";
-import overnightPadsImg from "../assets/overnight-pads.png";
-import heavyFlowPadsImg from "../assets/heavy-flow-pads.png";
+import regularPadsImg from "../assets/regular-pads.webp";
+import xlPadsImg from "../assets/xl-pads.webp";
+import overnightPadsImg from "../assets/overnight-pads.webp";
+import heavyFlowPadsImg from "../assets/heavy-flow-pads.webp";
 import menstrualCupSmallImg from "../assets/products/menstrual-cup-small.svg";
 import menstrualCupLargeImg from "../assets/products/menstrual-cup-large.svg";
 import pantyLinersDailyImg from "../assets/products/panty-liners-daily.svg";

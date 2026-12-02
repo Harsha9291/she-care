@@ -12,7 +12,7 @@ import {
   Package,
   ChevronRight,
 } from "lucide-react";
-import LogoImg from "../assets/PadKINGO Herbal Care Logo.png";
+import LogoImg from "../assets/PadKINGO Herbal Care Logo.webp";
 import { putRequest, getRequest } from "../Helpers/index";
 import Cookies from "js-cookie";
 import { useNavigate } from "react-router-dom";

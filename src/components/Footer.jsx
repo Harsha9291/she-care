@@ -4,7 +4,7 @@ import { SUPPORT_EMAIL } from "../data/site";
 import { FaInstagram, FaFacebookF, FaYoutube } from "react-icons/fa";
 import QRCode from "qrcode";
 import { useState } from "react";
-import logo from "../assets/PadKINGO Herbal Care Logo.png";
+import logo from "../assets/PadKINGO Herbal Care Logo.webp";
 
 const footerLinks = {
   "Quick Links": [

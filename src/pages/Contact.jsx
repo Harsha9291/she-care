@@ -47,7 +47,6 @@ export default function Contact() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    document.title = "Contact Us | PadKingoo";
     // Prefill for logged-in customers
     if (isLoggedIn()) {
       fetchProfile()

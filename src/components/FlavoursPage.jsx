@@ -2,12 +2,12 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Leaf, Sparkles } from "lucide-react";
 
-import neemCare from "../assets/neem-care.png";
-import lavenderFresh from "../assets/lavender-fresh.png";
-import roseSoft from "../assets/rose-soft.png";
-import turmericShield from "../assets/turmeric-shield.png";
-import aloeVera from "../assets/aloe-vera-soothing.png";
-import mintCool from "../assets/mint-cool.png";
+import neemCare from "../assets/neem-care.webp";
+import lavenderFresh from "../assets/lavender-fresh.webp";
+import roseSoft from "../assets/rose-soft.webp";
+import turmericShield from "../assets/turmeric-shield.webp";
+import aloeVera from "../assets/aloe-vera-soothing.webp";
+import mintCool from "../assets/mint-cool.webp";
 
 const flavours = [
   {

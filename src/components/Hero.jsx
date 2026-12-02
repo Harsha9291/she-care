@@ -9,18 +9,18 @@ import {
   Recycle,
 } from "lucide-react";
 
-import heroDisplay from "../assets/PadKINGO Herbal Comfort Display.png";
-import Women from "../assets/women.png";
+import heroDisplay from "../assets/PadKINGO Herbal Comfort Display.webp";
+import Women from "../assets/women.webp";
 
-import neemCare from "../assets/neem-care.png";
-import lavenderFresh from "../assets/lavender-fresh.png";
-import roseSoft from "../assets/rose-soft.png";
-import turmericShield from "../assets/turmeric-shield.png";
-import aloeVera from "../assets/aloe-vera-soothing.png";
-import mintCool from "../assets/mint-cool.png";
+import neemCare from "../assets/neem-care.webp";
+import lavenderFresh from "../assets/lavender-fresh.webp";
+import roseSoft from "../assets/rose-soft.webp";
+import turmericShield from "../assets/turmeric-shield.webp";
+import aloeVera from "../assets/aloe-vera-soothing.webp";
+import mintCool from "../assets/mint-cool.webp";
 
 import HerbalFlavours from "./HerbalFlavours";
-import indiaSafetyBadge from "../assets/1st.png";
+import indiaSafetyBadge from "../assets/1st.webp";
 
 const features = [
   { icon: Leaf, title: "Herbal", sub: "Care" },
@@ -102,6 +102,10 @@ export default function Hero() {
           <motion.img
             src={Women}
             alt="Woman enjoying natural comfort"
+            width={900}
+            height={890}
+            fetchPriority="high"
+            decoding="async"
             animate={{ y: [0, -5, 0] }}
             transition={{
               duration: 5,
@@ -230,6 +234,10 @@ export default function Hero() {
           <img
             src={heroDisplay}
             alt="PadKingoo Herbal Sanitary Pads"
+            width={1000}
+            height={728}
+            fetchPriority="high"
+            decoding="async"
             className="relative z-10 mx-auto mt-25 max-h-[440px] w-full object-contain drop-shadow-[0_25px_25px_rgba(25,90,35,0.2)]"
           />
 
@@ -237,6 +245,10 @@ export default function Hero() {
           <img
             src={indiaSafetyBadge}
             alt="India's 1st Flavoured Safety"
+            width={320}
+            height={316}
+            loading="lazy"
+            decoding="async"
             className="
               absolute
               right-[2%]

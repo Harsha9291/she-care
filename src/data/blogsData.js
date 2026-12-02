@@ -4,12 +4,12 @@
  * Newer posts use `contentHtml`; the original four use `content` paragraphs.
  * Mirrored in she-care-backend/data/defaultBlogs.js for "Import sample blogs".
  */
-import howOftenToChangeYourPadCover from "../assets/PadKINGO Herbal Comfort Display.png";
+import howOftenToChangeYourPadCover from "../assets/PadKINGO Herbal Comfort Display.webp";
 import menstrualCupsBeginnersGuideCover from "../assets/products/menstrual-cup-small.svg";
-import periodCrampsNaturalReliefCover from "../assets/women.png";
-import herbsBehindPadkingooCover from "../assets/neem-care.png";
-import whatToEatDuringYourPeriodCover from "../assets/mint-cool.png";
-import betterSleepDuringYourPeriodCover from "../assets/overnight-pads.png";
+import periodCrampsNaturalReliefCover from "../assets/women.webp";
+import herbsBehindPadkingooCover from "../assets/neem-care.webp";
+import whatToEatDuringYourPeriodCover from "../assets/mint-cool.webp";
+import betterSleepDuringYourPeriodCover from "../assets/overnight-pads.webp";
 import padsVsCupsVsPeriodUnderwearCover from "../assets/products/period-underwear-classic.svg";
 
 export const blogsData = [

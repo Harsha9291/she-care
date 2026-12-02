@@ -16,7 +16,7 @@ import {
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import Cookies from "js-cookie";
 
-import logo from "../assets/PadKINGO Herbal Care Logo.png";
+import logo from "../assets/PadKINGO Herbal Care Logo.webp";
 import { useCart } from "../context/CartContext";
 import { fetchProducts } from "../api/shop";
 import { fetchBlogs } from "../api/blogs";

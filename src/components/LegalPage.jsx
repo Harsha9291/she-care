@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { FileText } from "lucide-react";
 import { LEGAL_LAST_UPDATED } from "../data/site";
@@ -7,11 +6,7 @@ import { LEGAL_LAST_UPDATED } from "../data/site";
  * Shared layout for Privacy Policy / Terms pages.
  * sections: [{ id, title, content: JSX }]
  */
-export default function LegalPage({ eyebrow, title, intro, sections, docTitle }) {
-  useEffect(() => {
-    document.title = `${docTitle || title} | PadKingoo`;
-  }, [docTitle, title]);
-
+export default function LegalPage({ eyebrow, title, intro, sections }) {
   return (
     <section className="min-h-screen bg-gradient-to-b from-[#F4FAF2] via-white to-[#F9FCF8] py-12 sm:py-16">
       <div className="mx-auto max-w-[1100px] px-4 sm:px-6 lg:px-8">

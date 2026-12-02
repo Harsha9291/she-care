@@ -3,12 +3,12 @@
 // import { motion } from "framer-motion";
 // import { Leaf, CheckCircle2 } from "lucide-react";
 
-// import neem from "../assets/neem-care.png";
-// import lavender from "../assets/lavender-fresh.png";
-// import rose from "../assets/rose-soft.png";
-// // import turmeric from "../assets/turmeric-shield.png";
-// import aloe from "../assets/aloe-vera-soothing.png";
-// import mint from "../assets/mint-cool.png";
+// import neem from "../assets/neem-care.webp";
+// import lavender from "../assets/lavender-fresh.webp";
+// import rose from "../assets/rose-soft.webp";
+// // import turmeric from "../assets/turmeric-shield.webp";
+// import aloe from "../assets/aloe-vera-soothing.webp";
+// import mint from "../assets/mint-cool.webp";
 
 // const flavours = [
 //   { name: "Neem Care", image: neem, color: "#DDF4CF", shadow: "#B4E89E" },
@@ -102,11 +102,11 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Leaf, CheckCircle2 } from "lucide-react";
 
-import neem from "../assets/neem-care.png";
-import lavender from "../assets/lavender-fresh.png";
-import rose from "../assets/rose-soft.png";
-import aloe from "../assets/aloe-vera-soothing.png";
-import mint from "../assets/mint-cool.png";
+import neem from "../assets/neem-care.webp";
+import lavender from "../assets/lavender-fresh.webp";
+import rose from "../assets/rose-soft.webp";
+import aloe from "../assets/aloe-vera-soothing.webp";
+import mint from "../assets/mint-cool.webp";
 
 const flavours = [
   { name: "Neem Care", image: neem, color: "#DDF4CF", shadow: "#B4E89E" },
