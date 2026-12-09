@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import LogoImg from "../assets/PadKINGO Herbal Care Logo.webp";
 import { putRequest, noTokenPostRequest, getRequest } from "../Helpers/index";
+import OtpInput from "../components/OtpInput";
 import Cookies from "js-cookie";
 import { useNavigate, useSearchParams } from "react-router-dom";
 
@@ -165,8 +166,8 @@ export default function Login() {
 
   const handleLoginOTP = async (e) => {
     e.preventDefault();
-    if (formData.otp.trim().length < 4) {
-      setFeedback({ type: "error", text: "Please enter a valid OTP." });
+    if (formData.otp.trim().length < 6) {
+      setFeedback({ type: "error", text: "Please enter the complete 6-digit OTP." });
       return;
     }
 
@@ -242,10 +243,10 @@ export default function Login() {
 
   const handleVerifyOTP = async (e) => {
     e.preventDefault();
-    if (formData.otp.trim().length < 4) {
+    if (formData.otp.trim().length < 6) {
       setFeedback({
         type: "error",
-        text: "Please enter the OTP sent to your email.",
+        text: "Please enter the complete 6-digit OTP sent to your email.",
       });
       return;
     }
@@ -353,17 +354,22 @@ export default function Login() {
   const renderFeedbackBanner = () => {
     if (!feedback.text) return null;
     const isSuccess = feedback.type === "success";
+    const isInfo = feedback.type === "info";
     return (
       <div
         role="status"
         className={`flex items-center gap-2.5 rounded-xl border px-4 py-3 text-xs font-semibold ${
           isSuccess
             ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-            : "border-rose-200 bg-rose-50 text-rose-700"
+            : isInfo
+              ? "border-sky-200 bg-sky-50 text-sky-800"
+              : "border-rose-200 bg-rose-50 text-rose-700"
         }`}
       >
         {isSuccess ? (
           <CheckCircle2 size={16} className="shrink-0 text-emerald-600" />
+        ) : isInfo ? (
+          <Sparkles size={16} className="shrink-0 text-sky-600" />
         ) : (
           <X size={16} className="shrink-0 text-rose-600" />
         )}
@@ -604,31 +610,25 @@ export default function Login() {
 
                 <form onSubmit={handleLoginOTP} className="mt-6 space-y-4">
                   <div>
-                    <label className="mb-1.5 block text-center text-xs font-bold uppercase tracking-wider text-slate-600">
+                    <label className="mb-3 block text-center text-xs font-bold uppercase tracking-wider text-slate-600">
                       6-Digit OTP
                     </label>
-                    <input
-                      type="text"
-                      inputMode="numeric"
-                      maxLength={6}
-                      required
+                    <OtpInput
                       value={formData.otp}
-                      onChange={(e) =>
-                        setFormData({
-                          ...formData,
-                          otp: e.target.value.replace(/\D/g, ""),
-                        })
-                      }
-                      placeholder="••••••"
-                      className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3.5 text-center text-2xl font-extrabold tracking-[0.45em] text-emerald-950 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10"
+                      onChange={(otp) => setFormData((f) => ({ ...f, otp }))}
+                      disabled={loading}
+                      length={6}
                     />
+                    <p className="mt-3 text-center text-xs text-slate-400">
+                      Code expires in 10 minutes. Check your spam folder if you don't see it.
+                    </p>
                   </div>
 
                   {renderFeedbackBanner()}
 
                   <button
                     type="submit"
-                    disabled={loading}
+                    disabled={loading || formData.otp.trim().length < 6}
                     className="w-full rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-5 py-3.5 text-sm font-bold text-white shadow-md shadow-emerald-600/20 transition hover:from-emerald-700 hover:to-teal-700 disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {loading ? "Verifying..." : "Verify & Login"}
@@ -981,31 +981,25 @@ export default function Login() {
 
                 <form onSubmit={handleVerifyOTP} className="mt-6 space-y-4">
                   <div>
-                    <label className="mb-1.5 block text-center text-xs font-bold uppercase tracking-wider text-slate-600">
+                    <label className="mb-3 block text-center text-xs font-bold uppercase tracking-wider text-slate-600">
                       6-Digit OTP
                     </label>
-                    <input
-                      type="text"
-                      inputMode="numeric"
-                      maxLength={6}
-                      required
+                    <OtpInput
                       value={formData.otp}
-                      onChange={(e) =>
-                        setFormData({
-                          ...formData,
-                          otp: e.target.value.replace(/\D/g, ""),
-                        })
-                      }
-                      placeholder="••••••"
-                      className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3.5 text-center text-2xl font-extrabold tracking-[0.45em] text-emerald-950 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10"
+                      onChange={(otp) => setFormData((f) => ({ ...f, otp }))}
+                      disabled={loading}
+                      length={6}
                     />
+                    <p className="mt-3 text-center text-xs text-slate-400">
+                      Code expires in 10 minutes. Check your spam folder if you don't see it.
+                    </p>
                   </div>
 
                   {renderFeedbackBanner()}
 
                   <button
                     type="submit"
-                    disabled={loading}
+                    disabled={loading || formData.otp.trim().length < 6}
                     className="w-full rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-5 py-3.5 text-sm font-bold text-white shadow-md shadow-emerald-600/20 transition hover:from-emerald-700 hover:to-teal-700 disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {loading

@@ -102,7 +102,7 @@ export const organizationLd = () => ({
   url: siteUrl() + "/",
   logo: absoluteUrl("/logo-512.png"),
   description: DEFAULT_DESCRIPTION,
-  email: "hello@padkingoo.com",
+  email: "info@padkingoo.com",
 });
 
 export const websiteLd = () => ({
